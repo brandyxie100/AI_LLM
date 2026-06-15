@@ -1,0 +1,15 @@
+name: PR Base Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check-base:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure PR targets main
+        if: github.base_ref != 'main'
+        run: |
+          echo "PR must target main branch"
+          exit 1

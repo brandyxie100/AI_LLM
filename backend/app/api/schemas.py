@@ -1,0 +1,112 @@
+"""API request/response schemas."""
+
+from pydantic import BaseModel, Field
+
+
+class ChainTraceStepDTO(BaseModel):
+    """Chain visualization step."""
+
+    step: str
+    label: str
+    input_data: str
+    output_data: str
+    duration_ms: int = 0
+    token_usage: int | None = None
+
+
+class LessonExerciseDTO(BaseModel):
+    """Exercise summary."""
+
+    id: str
+    title: str
+    description: str
+    game_type: str | None = None
+
+
+class LessonDTO(BaseModel):
+    """Lesson list item."""
+
+    id: str
+    course_id: str
+    module: str
+    title: str
+    summary: str
+    order_index: int
+    exercises: list[LessonExerciseDTO] = Field(default_factory=list)
+
+
+class NamingMasterRequest(BaseModel):
+    """Naming master chain input."""
+
+    country: str = "中国"
+    boy_example: str = "狗蛋"
+    girl_example: str = "翠花"
+
+
+class NamingMasterResponse(BaseModel):
+    """Naming master chain output."""
+
+    names: list[str]
+    formatted_prompt: str
+    raw_llm_output: str
+    trace: list[ChainTraceStepDTO]
+    used_mock: bool
+
+
+class RagQueryRequest(BaseModel):
+    """RAG query input."""
+
+    question: str = Field(min_length=1, max_length=500)
+
+
+class RetrievalEvidenceDTO(BaseModel):
+    """Retrieved chunk evidence."""
+
+    chunk_id: str
+    content: str
+    score: float
+    document_title: str
+
+
+class RagQueryResponse(BaseModel):
+    """RAG query output."""
+
+    answer: str
+    question: str
+    evidence: list[RetrievalEvidenceDTO]
+    trace: list[ChainTraceStepDTO]
+    used_mock: bool
+
+
+class SubmitAttemptRequest(BaseModel):
+    """Submit exercise attempt."""
+
+    student_id: str
+    lesson_id: str
+    exercise_id: str
+    score: float = Field(ge=0, le=100)
+    is_correct: bool
+    response_payload: dict[str, object] = Field(default_factory=dict)
+    time_spent_seconds: int = Field(default=0, ge=0)
+
+
+class ProgressRecordDTO(BaseModel):
+    """Progress record response."""
+
+    id: str
+    student_id: str
+    lesson_id: str
+    completed: bool
+    best_score: float
+    attempts_count: int
+    time_spent_seconds: int
+
+
+class TeacherDashboardDTO(BaseModel):
+    """Teacher dashboard aggregate."""
+
+    tenant_id: str
+    total_students: int
+    completed_lessons: int
+    average_score: float
+    records: list[ProgressRecordDTO]

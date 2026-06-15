@@ -1,0 +1,133 @@
+import { API_BASE_URL, DEFAULT_HEADERS } from '@/lib/constants';
+
+export interface ChainTraceStep {
+  step: string;
+  label: string;
+  input_data: string;
+  output_data: string;
+  duration_ms: number;
+  token_usage?: number | null;
+}
+
+export interface LessonExercise {
+  id: string;
+  title: string;
+  description: string;
+  game_type: string | null;
+}
+
+export interface Lesson {
+  id: string;
+  course_id: string;
+  module: string;
+  title: string;
+  summary: string;
+  order_index: number;
+  exercises: LessonExercise[];
+}
+
+export interface NamingMasterResult {
+  names: string[];
+  formatted_prompt: string;
+  raw_llm_output: string;
+  trace: ChainTraceStep[];
+  used_mock: boolean;
+}
+
+export interface RetrievalEvidence {
+  chunk_id: string;
+  content: string;
+  score: number;
+  document_title: string;
+}
+
+export interface RagQueryResult {
+  answer: string;
+  question: string;
+  evidence: RetrievalEvidence[];
+  trace: ChainTraceStep[];
+  used_mock: boolean;
+}
+
+export interface ProgressRecord {
+  id: string;
+  student_id: string;
+  lesson_id: string;
+  completed: boolean;
+  best_score: number;
+  attempts_count: number;
+  time_spent_seconds: number;
+}
+
+export interface TeacherDashboard {
+  tenant_id: string;
+  total_students: number;
+  completed_lessons: number;
+  average_score: number;
+  records: ProgressRecord[];
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers: {
+      ...DEFAULT_HEADERS,
+      ...(init?.headers ?? {}),
+    },
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(detail || `Request failed: ${response.status}`);
+  }
+  return response.json() as Promise<T>;
+}
+
+export function fetchLessons(): Promise<Lesson[]> {
+  return request<Lesson[]>('/api/v1/lessons');
+}
+
+export function fetchLesson(id: string): Promise<Lesson> {
+  return request<Lesson>(`/api/v1/lessons/${id}`);
+}
+
+export function runNamingMaster(body: {
+  country: string;
+  boy_example: string;
+  girl_example: string;
+}): Promise<NamingMasterResult> {
+  return request<NamingMasterResult>('/api/v1/ai/naming-master', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function runRagQuery(question: string): Promise<RagQueryResult> {
+  return request<RagQueryResult>('/api/v1/ai/rag/query', {
+    method: 'POST',
+    body: JSON.stringify({ question }),
+  });
+}
+
+export function submitAttempt(body: {
+  student_id: string;
+  lesson_id: string;
+  exercise_id: string;
+  score: number;
+  is_correct: boolean;
+  response_payload?: Record<string, unknown>;
+  time_spent_seconds?: number;
+}): Promise<ProgressRecord> {
+  return request<ProgressRecord>('/api/v1/learning/attempts', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function fetchTeacherDashboard(): Promise<TeacherDashboard> {
+  return request<TeacherDashboard>('/api/v1/learning/teacher/dashboard', {
+    headers: {
+      ...DEFAULT_HEADERS,
+      'X-User-Role': 'teacher',
+    },
+  });
+}

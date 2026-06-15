@@ -1,0 +1,96 @@
+'use client';
+
+import { useState } from 'react';
+
+import { ChainVisualizer } from '@/components/ChainVisualizer';
+import { useRag } from '@/hooks/useRag';
+import { submitAttempt } from '@/lib/api';
+import { DEMO_STUDENT_ID } from '@/lib/constants';
+
+interface RagPlaygroundProps {
+  lessonId: string;
+  exerciseId: string;
+  sampleQuestions: string[];
+}
+
+export function RagPlayground({
+  lessonId,
+  exerciseId,
+  sampleQuestions,
+}: RagPlaygroundProps) {
+  const { result, loading, error, query } = useRag();
+  const [question, setQuestion] = useState(sampleQuestions[0] ?? '');
+
+  const handleQuery = async () => {
+    const data = await query(question);
+    if (data) {
+      await submitAttempt({
+        student_id: DEMO_STUDENT_ID,
+        lesson_id: lessonId,
+        exercise_id: exerciseId,
+        score: data.evidence.length > 0 ? 90 : 50,
+        is_correct: data.evidence.length > 0,
+        response_payload: { question, answer: data.answer },
+        time_spent_seconds: 90,
+      });
+    }
+  };
+
+  return (
+    <div className="space-y-6 rounded-2xl border-2 border-kid-green bg-green-50 p-6">
+      <h3 className="text-lg font-bold">🔍 RAG 问答实验室</h3>
+      <div className="flex flex-wrap gap-2">
+        {sampleQuestions.map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => setQuestion(q)}
+            className="rounded-full bg-white px-3 py-1 text-sm hover:bg-kid-green/20"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+      <input
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+        className="w-full rounded-xl border-2 p-3"
+        placeholder="输入你的问题..."
+      />
+      <button
+        type="button"
+        onClick={handleQuery}
+        disabled={loading || !question.trim()}
+        className="rounded-xl bg-kid-green px-6 py-3 font-bold text-white disabled:opacity-50"
+      >
+        {loading ? '检索中...' : '🔎 开始 RAG 检索'}
+      </button>
+      {error && <p className="text-red-600">{error}</p>}
+      {result && (
+        <>
+          <div className="rounded-xl bg-white p-4">
+            <p className="mb-2 font-bold">AI 回答：</p>
+            <p>{result.answer}</p>
+          </div>
+          <div>
+            <p className="mb-2 font-bold">📚 检索到的资料证据：</p>
+            <div className="space-y-2">
+              {result.evidence.map((ev) => (
+                <div
+                  key={ev.chunk_id}
+                  className="rounded-xl border-l-4 border-kid-yellow bg-white p-3"
+                >
+                  <div className="text-xs text-gray-500">
+                    {ev.document_title} · 相似度 {ev.score}
+                  </div>
+                  <p className="text-sm">{ev.content}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <ChainVisualizer trace={result.trace} />
+        </>
+      )}
+    </div>
+  );
+}

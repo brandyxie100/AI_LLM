@@ -1,0 +1,151 @@
+"""Static course catalog for MVP."""
+
+from app.domain.content.entities import Course, Exercise, Lesson
+from app.domain.shared import GameType, LessonModule
+
+DEMO_COURSE_ID = "course-langchain-kids-001"
+
+
+def get_demo_course(tenant_id: str) -> Course:
+    """Return seeded course content for MVP."""
+    return Course(
+        id=DEMO_COURSE_ID,
+        tenant_id=tenant_id,
+        title="小小AI探险家",
+        description="用游戏和动画学习大语言模型、LangChain和RAG！",
+        lessons=[
+            Lesson(
+                id="lesson-llm-basics",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.LLM_BASICS,
+                title="第一课：认识AI小助手",
+                summary="了解大语言模型是什么，温度参数像创意开关。",
+                order_index=1,
+                exercises=[
+                    Exercise(
+                        id="ex-prompt-detective",
+                        title="提示词侦探",
+                        description="选出更好的提示词，让AI给出更棒的回答！",
+                        game_type=GameType.PROMPT_DETECTIVE,
+                        config={
+                            "rounds": [
+                                {
+                                    "prompt_a": "写点东西",
+                                    "prompt_b": (
+                                        "请用三个词描述太阳，像描述一个温暖的朋友"
+                                    ),
+                                    "correct": "b",
+                                    "explanation": "清楚的提示词有具体要求和例子！",
+                                },
+                                {
+                                    "prompt_a": "告诉我关于狗的一切",
+                                    "prompt_b": "请用一句话介绍金毛犬为什么适合当朋友",
+                                    "correct": "b",
+                                    "explanation": "具体的问题更容易得到有用的回答！",
+                                },
+                            ]
+                        },
+                    ),
+                ],
+            ),
+            Lesson(
+                id="lesson-naming-master",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.LANGCHAIN_CORE,
+                title="第二课：起名大师 2.0",
+                summary="学习 PromptTemplate → LLM → OutputParser 的 LangChain 链。",
+                order_index=2,
+                exercises=[
+                    Exercise(
+                        id="ex-naming-master",
+                        title="起名大师互动",
+                        description="输入国家和示例名字，看LangChain链如何工作！",
+                        config={
+                            "defaults": {
+                                "country": "中国",
+                                "boy": "狗蛋",
+                                "girl": "翠花",
+                            }
+                        },
+                    ),
+                    Exercise(
+                        id="ex-parser-fixit",
+                        title="解析器修修乐",
+                        description="把乱糟糟的AI输出修成整齐的列表！",
+                        game_type=GameType.OUTPUT_PARSER_FIXIT,
+                        config={
+                            "broken_outputs": [
+                                "小明, 小红, 小华",
+                                "名字: 星星, 月亮, 太阳",
+                            ],
+                            "expected_count": 3,
+                        },
+                    ),
+                ],
+            ),
+            Lesson(
+                id="lesson-intro-rag",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.INTRO_RAG,
+                title="第三课：RAG 寻宝记",
+                summary="文档切块、检索、生成——让AI像开卷考试一样准确！",
+                order_index=3,
+                exercises=[
+                    Exercise(
+                        id="ex-rag-playground",
+                        title="RAG 问答实验室",
+                        description="提问并查看AI找到了哪些资料片段！",
+                        config={
+                            "sample_questions": [
+                                "什么是大语言模型？",
+                                "RAG是什么意思？",
+                                "LangChain链有哪些步骤？",
+                            ]
+                        },
+                    ),
+                    Exercise(
+                        id="ex-treasure-hunt",
+                        title="检索寻宝游戏",
+                        description="从多个资料片段中找出最相关的那一个！",
+                        game_type=GameType.RETRIEVER_TREASURE_HUNT,
+                        config={
+                            "rounds": [
+                                {
+                                    "question": "什么是RAG？",
+                                    "chunks": [
+                                        "RAG是检索增强生成，先找资料再回答。",
+                                        "今天天气很好，适合出去玩耍。",
+                                        "苹果是一种水果，富含维生素。",
+                                    ],
+                                    "correct_index": 0,
+                                },
+                                {
+                                    "question": "提示词有什么用？",
+                                    "chunks": [
+                                        "足球是一项受欢迎的运动。",
+                                        "提示词是给AI的指令，越清楚越好。",
+                                        "月亮在晚上发光。",
+                                    ],
+                                    "correct_index": 1,
+                                },
+                            ]
+                        },
+                    ),
+                ],
+            ),
+        ],
+    )
+
+
+def list_lessons(tenant_id: str) -> list[Lesson]:
+    """List all lessons for tenant."""
+    course = get_demo_course(tenant_id)
+    return sorted(course.lessons, key=lambda lesson: lesson.order_index)
+
+
+def get_lesson(tenant_id: str, lesson_id: str) -> Lesson | None:
+    """Get lesson by id."""
+    for lesson in list_lessons(tenant_id):
+        if lesson.id == lesson_id:
+            return lesson
+    return None
