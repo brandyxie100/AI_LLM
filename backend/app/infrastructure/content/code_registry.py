@@ -12,6 +12,11 @@ OUTPUT_PARSER_DOC = "https://docs.langchain.com/oss/python/langchain/output_pars
 OPENAI_CHAT_DOC = "https://docs.langchain.com/oss/python/integrations/chat/openai"
 DEEPSEEK_DOC = "https://docs.langchain.com/oss/python/integrations/chat/deepseek"
 ANTHROPIC_DOC = "https://docs.langchain.com/oss/python/integrations/chat/anthropic"
+STREAMING_DOC = "https://docs.langchain.com/oss/python/langchain/streaming"
+STRUCTURED_OUTPUT_DOC = (
+    "https://docs.langchain.com/oss/python/langchain/structured-output"
+)
+ASTREAM_EVENTS_DOC = "https://python.langchain.com/docs/how_to/streaming/#using-stream-events"
 
 
 @dataclass(frozen=True)
@@ -131,6 +136,69 @@ SNIPPETS: tuple[CodeSnippet, ...] = (
             "换提供商时主要改构造参数，业务代码几乎不变。"
         ),
         doc_links=(("Anthropic 集成", ANTHROPIC_DOC),),
+    ),
+    CodeSnippet(
+        id="3.0",
+        title="LangChain 运行时事件总览",
+        chapter="ch03_langchain_runtime",
+        lesson_id="lesson-langchain-events",
+        source_file="ch03_langchain_runtime/3_0_all_events_overview.py",
+        explanation=(
+            "汇总 invoke、stream、batch、astream_events 四种调用方式。"
+            "与官方示例一致，适合对照理解 LangChain 运行时事件。"
+        ),
+        doc_links=(
+            ("LangChain Learn", LANGCHAIN_LEARN_URL),
+            ("Streaming", STREAMING_DOC),
+        ),
+    ),
+    CodeSnippet(
+        id="3.1",
+        title="invoke — 同步一次性调用",
+        chapter="ch03_langchain_runtime",
+        lesson_id="lesson-langchain-events",
+        source_file="ch03_langchain_runtime/3_1_invoke.py",
+        explanation=(
+            "invoke 发送一个问题，等待模型完整回答后一次性返回。"
+            "最简单、最常用的调用方式。"
+        ),
+        doc_links=(("Chat Models", OPENAI_CHAT_DOC),),
+    ),
+    CodeSnippet(
+        id="3.2",
+        title="stream 与 batch — 流式与批量",
+        chapter="ch03_langchain_runtime",
+        lesson_id="lesson-langchain-events",
+        source_file="ch03_langchain_runtime/3_2_stream_and_batch.py",
+        explanation=(
+            "stream 逐块返回 token，适合打字机效果；"
+            "batch 一次提交多个问题，提高吞吐。"
+        ),
+        doc_links=(("Streaming", STREAMING_DOC),),
+    ),
+    CodeSnippet(
+        id="3.3",
+        title="astream_events — 标准化事件标签",
+        chapter="ch03_langchain_runtime",
+        lesson_id="lesson-langchain-events",
+        source_file="ch03_langchain_runtime/3_3_astream_events.py",
+        explanation=(
+            "astream_events(version='v2') 输出统一格式的事件流，"
+            "如 on_chat_model_start / stream / end，便于观测与调试。"
+        ),
+        doc_links=(("Stream events", ASTREAM_EVENTS_DOC),),
+    ),
+    CodeSnippet(
+        id="3.4",
+        title="structured output — 结构化输出",
+        chapter="ch03_langchain_runtime",
+        lesson_id="lesson-langchain-events",
+        source_file="ch03_langchain_runtime/3_4_structured_output.py",
+        explanation=(
+            "with_structured_output(PydanticSchema) 让模型直接返回结构化对象，"
+            "无需手写 OutputParser 解析自由文本。"
+        ),
+        doc_links=(("Structured output", STRUCTURED_OUTPUT_DOC),),
     ),
 )
 

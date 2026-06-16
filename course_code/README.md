@@ -18,6 +18,16 @@ Runnable Python examples for older students learning to code with LangChain.
 | `ch02_providers/2_2_deepseek.py` | DeepSeek `ChatDeepSeek` |
 | `ch02_providers/2_3_anthropic.py` | Anthropic `ChatAnthropic` |
 
+## Chapter 3 — 运行时事件与结构化输出 (Runtime Events & Structured Output)
+
+| File | Topic |
+|------|--------|
+| `ch03_langchain_runtime/3_0_all_events_overview.py` | invoke / stream / batch / astream_events 总览 |
+| `ch03_langchain_runtime/3_1_invoke.py` | `invoke()` 同步一次性调用 |
+| `ch03_langchain_runtime/3_2_stream_and_batch.py` | `stream()` 与 `batch()` |
+| `ch03_langchain_runtime/3_3_astream_events.py` | `astream_events(version="v2")` 标准化事件标签 |
+| `ch03_langchain_runtime/3_4_structured_output.py` | `with_structured_output()` Pydantic 结构化输出 |
+
 ## Setup
 
 ```bash

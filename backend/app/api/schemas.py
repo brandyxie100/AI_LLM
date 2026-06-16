@@ -1,5 +1,7 @@
 """API request/response schemas."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -12,6 +14,7 @@ class ChainTraceStepDTO(BaseModel):
     output_data: str
     duration_ms: int = 0
     token_usage: int | None = None
+    explanation: str = ""
 
 
 class LessonExerciseDTO(BaseModel):
@@ -67,6 +70,53 @@ class NamingMasterResponse(BaseModel):
     raw_llm_output: str
     trace: list[ChainTraceStepDTO]
     used_mock: bool
+    llm_provider: str | None = None
+
+
+class ParserFixItRequest(BaseModel):
+    """Parser fix-it input."""
+
+    raw_output: str = Field(min_length=1, max_length=2000)
+
+
+class ParserFixItResponse(BaseModel):
+    """Parser fix-it output."""
+
+    names: list[str]
+    raw_output: str
+    normalized_text: str
+    strategy: str
+    trace: list[ChainTraceStepDTO]
+
+
+class LlmEventsRunRequest(BaseModel):
+    """LangChain runtime events demo input."""
+
+    mode: Literal["invoke", "stream", "batch", "astream_events", "structured"]
+    question: str = Field(default="langchain是什么?", min_length=1, max_length=500)
+    questions: list[str] | None = Field(default=None, max_length=5)
+
+
+class LlmEventRecordDTO(BaseModel):
+    """One standardized LangChain runtime event."""
+
+    event: str
+    name: str
+    data: dict[str, object] = Field(default_factory=dict)
+
+
+class LlmEventsRunResponse(BaseModel):
+    """LangChain runtime events demo output."""
+
+    mode: str
+    used_mock: bool
+    llm_provider: str | None = None
+    answer: str | None = None
+    chunks: list[str] | None = None
+    answers: list[str] | None = None
+    events: list[LlmEventRecordDTO] | None = None
+    structured_output: dict[str, object] | None = None
+    trace: list[ChainTraceStepDTO] = Field(default_factory=list)
 
 
 class RagQueryRequest(BaseModel):
@@ -92,6 +142,7 @@ class RagQueryResponse(BaseModel):
     evidence: list[RetrievalEvidenceDTO]
     trace: list[ChainTraceStepDTO]
     used_mock: bool
+    llm_provider: str | None = None
 
 
 class SubmitAttemptRequest(BaseModel):

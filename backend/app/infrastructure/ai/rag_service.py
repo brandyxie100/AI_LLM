@@ -2,10 +2,11 @@
 
 import time
 
-from langchain_openai import ChatOpenAI
+from langchain_core.prompts import PromptTemplate
 
 from app.config import settings
 from app.domain.ai_tutor.value_objects import ChainTraceStep, RagQueryResult
+from app.infrastructure.ai.llm_provider import invoke_chat_with_fallback
 from app.infrastructure.ai.safety import (
     KID_SYSTEM_PROMPT,
     check_input_safe,
@@ -96,29 +97,30 @@ class RagService:
         used_mock = settings.use_mock_llm
         llm_start = time.perf_counter()
         token_usage: int | None = None
+        llm_provider: str | None = None
         if used_mock:
             answer = _mock_answer(question, context)
         else:
-            llm = ChatOpenAI(
-                model=settings.openai_model,
-                temperature=0.2,
-                api_key=settings.openai_api_key,
-                base_url=settings.openai_api_base,
-            )
             prompt = (
                 f"{KID_SYSTEM_PROMPT}\n\n"
                 f"参考资料：\n{context}\n\n"
                 f"学生问题：{question}\n"
                 "请基于参考资料用简单中文回答，不超过100字。"
             )
-            response = await llm.ainvoke(prompt)
-            answer = str(response.content)
-            token_usage = extract_token_usage(response)
+            chat_result = await invoke_chat_with_fallback([("human", prompt)])
+            answer = chat_result.content
+            llm_provider = chat_result.provider_label
+            token_usage = extract_token_usage(chat_result.response)
 
         trace.append(
             ChainTraceStep(
                 step="generate",
-                label="生成器 Generator" + (" (演示模式)" if used_mock else ""),
+                label="生成器 Generator"
+                + (
+                    " (演示模式)"
+                    if used_mock
+                    else f" ({llm_provider})"
+                ),
                 input_data=context[:200],
                 output_data=answer[:200],
                 duration_ms=int((time.perf_counter() - llm_start) * 1000),
@@ -132,6 +134,7 @@ class RagService:
             evidence=evidence,
             trace=trace,
             used_mock=used_mock,
+            llm_provider=llm_provider,
         )
 
 

@@ -10,6 +10,11 @@ const STEP_COLORS: Record<string, string> = {
   parser: 'bg-kid-pink',
   retrieve: 'bg-kid-yellow',
   generate: 'bg-kid-green',
+  detect: 'bg-orange-400',
+  normalize: 'bg-sky-500',
+  extract: 'bg-violet-500',
+  dedupe: 'bg-teal-500',
+  validate: 'bg-kid-green',
 };
 
 export function ChainVisualizer({ trace }: ChainVisualizerProps) {
@@ -30,6 +35,9 @@ export function ChainVisualizer({ trace }: ChainVisualizerProps) {
             >
               <div className="mb-1 text-xs opacity-80">步骤 {index + 1}</div>
               <div className="mb-2 font-bold">{step.label}</div>
+              {step.explanation && (
+                <p className="mb-2 text-xs leading-relaxed opacity-90">{step.explanation}</p>
+              )}
               <div className="mb-1 text-xs opacity-90">输入</div>
               <div className="mb-2 rounded bg-white/20 p-2 text-xs">{step.input_data}</div>
               <div className="mb-1 text-xs opacity-90">输出</div>

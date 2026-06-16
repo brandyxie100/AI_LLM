@@ -7,7 +7,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.progress_service import ProgressService
 from app.config import settings
+from app.infrastructure.ai.llm_events import LlmEventsService
 from app.infrastructure.ai.naming_master import NamingMasterService
+from app.infrastructure.ai.parser_fixit import ParserFixItService
 from app.infrastructure.ai.rag_service import RagService
 from app.infrastructure.db.session import async_session_factory
 from app.infrastructure.repositories.learning_repos import (
@@ -16,6 +18,8 @@ from app.infrastructure.repositories.learning_repos import (
 )
 
 _naming_service = NamingMasterService()
+_parser_fixit_service = ParserFixItService()
+_llm_events_service = LlmEventsService()
 _rag_service = RagService()
 
 
@@ -41,6 +45,16 @@ def get_progress_service(session: AsyncSession) -> ProgressService:
 def get_naming_service() -> NamingMasterService:
     """Return naming master service singleton."""
     return _naming_service
+
+
+def get_parser_fixit_service() -> ParserFixItService:
+    """Return parser fix-it service singleton."""
+    return _parser_fixit_service
+
+
+def get_llm_events_service() -> LlmEventsService:
+    """Return LLM events demo service singleton."""
+    return _llm_events_service
 
 
 def get_rag_service() -> RagService:

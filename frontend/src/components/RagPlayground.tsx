@@ -71,6 +71,15 @@ export function RagPlayground({
           <div className="rounded-xl bg-white p-4">
             <p className="mb-2 font-bold">AI 回答：</p>
             <p>{result.answer}</p>
+            {result.used_mock ? (
+              <p className="mt-2 text-xs text-gray-500">演示模式（未配置 API Key）</p>
+            ) : (
+              result.llm_provider && (
+                <p className="mt-2 text-xs text-green-700">
+                  已连接 {result.llm_provider} 模型
+                </p>
+              )
+            )}
           </div>
           <div>
             <p className="mb-2 font-bold">📚 检索到的资料证据：</p>

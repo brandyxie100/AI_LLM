@@ -32,15 +32,15 @@ async def test_rag_query_endpoint_returns_evidence(client) -> None:
 
 
 @pytest.mark.asyncio
-async def test_list_lessons_returns_four_modules(client) -> None:
-    """Lessons API returns MVP course modules including providers."""
+async def test_list_lessons_returns_five_modules(client) -> None:
+    """Lessons API returns MVP course modules including events lesson."""
     response = await client.get(
         "/api/v1/lessons",
         headers={"X-Tenant-Id": "demo-tenant-001"},
     )
     assert response.status_code == 200
     lessons = response.json()
-    assert len(lessons) == 4
+    assert len(lessons) == 5
 
 
 @pytest.mark.asyncio

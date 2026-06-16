@@ -13,6 +13,7 @@ class ChainTraceStep:
     output_data: str
     duration_ms: int = 0
     token_usage: int | None = None
+    explanation: str = ""
 
 
 @dataclass
@@ -24,6 +25,7 @@ class NamingMasterResult:
     raw_llm_output: str
     trace: list[ChainTraceStep] = field(default_factory=list)
     used_mock: bool = False
+    llm_provider: str | None = None
 
 
 @dataclass
@@ -45,3 +47,4 @@ class RagQueryResult:
     evidence: list[RetrievalEvidence] = field(default_factory=list)
     trace: list[ChainTraceStep] = field(default_factory=list)
     used_mock: bool = False
+    llm_provider: str | None = None

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 import { CodeReferenceList } from '@/components/CodeReferencePanel';
+import { EventsLab } from '@/components/EventsLab';
 import { NamingMasterLab } from '@/components/NamingMasterLab';
 import { ParserFixItGame } from '@/components/ParserFixItGame';
 import { PromptDetectiveGame } from '@/components/PromptDetectiveGame';
@@ -12,6 +13,17 @@ import { RagPlayground } from '@/components/RagPlayground';
 import { RetrieverTreasureHunt } from '@/components/RetrieverTreasureHunt';
 import { fetchLesson, submitAttempt, type Lesson } from '@/lib/api';
 import { DEMO_STUDENT_ID } from '@/lib/constants';
+
+const SNIPPET_RUN_PATH: Record<string, string> = {
+  '2.1': 'ch02_providers/2_1_openai.py',
+  '2.2': 'ch02_providers/2_2_deepseek.py',
+  '2.3': 'ch02_providers/2_3_anthropic.py',
+  '3.0': 'ch03_langchain_runtime/3_0_all_events_overview.py',
+  '3.1': 'ch03_langchain_runtime/3_1_invoke.py',
+  '3.2': 'ch03_langchain_runtime/3_2_stream_and_batch.py',
+  '3.3': 'ch03_langchain_runtime/3_3_astream_events.py',
+  '3.4': 'ch03_langchain_runtime/3_4_structured_output.py',
+};
 
 export default function LessonDetailPage() {
   const params = useParams();
@@ -51,6 +63,8 @@ export default function LessonDetailPage() {
 
   const snippets = lesson.code_snippets ?? [];
   const isProviderLesson = lesson.id === 'lesson-llm-providers';
+  const isEventsLesson = lesson.id === 'lesson-langchain-events';
+  const isCodeOnlyLesson = isProviderLesson || isEventsLesson;
 
   return (
     <div>
@@ -94,17 +108,15 @@ export default function LessonDetailPage() {
               </div>
             )}
 
-            {isProviderLesson && (
+            {isCodeOnlyLesson && exercise.code_snippet_ids?.[0] && (
               <div className="mb-4 rounded-xl bg-blue-50 p-4 text-sm text-gray-700">
                 <p className="mb-2 font-medium">
-                  在终端运行配套代码（需配置对应 API Key）：
+                  在终端运行配套代码（需配置 OPENAI_API_KEY）：
                 </p>
                 <code className="block rounded bg-white p-2 text-xs">
-                  cd course_code && python {exercise.code_snippet_ids?.[0] === '2.1'
-                    ? 'ch02_providers/2_1_openai.py'
-                    : exercise.code_snippet_ids?.[0] === '2.2'
-                      ? 'ch02_providers/2_2_deepseek.py'
-                      : 'ch02_providers/2_3_anthropic.py'}
+                  cd course_code && python{' '}
+                  {SNIPPET_RUN_PATH[exercise.code_snippet_ids[0]] ??
+                    `ch03_langchain_runtime/${exercise.code_snippet_ids[0]}.py`}
                 </code>
                 <p className="mt-2 text-xs text-gray-500">
                   官方指南：
@@ -118,6 +130,14 @@ export default function LessonDetailPage() {
                   </a>
                 </p>
               </div>
+            )}
+
+            {exercise.id === 'ex-events-lab' && (
+              <EventsLab
+                lessonId={lessonId}
+                exerciseId={exercise.id}
+                defaultQuestion="langchain是什么?"
+              />
             )}
 
             {exercise.id === 'ex-naming-master' && (
@@ -192,11 +212,28 @@ export default function LessonDetailPage() {
 
             {exercise.game_type === 'output_parser_fixit' && (
               <ParserFixItGame
-                brokenOutputs={['小明, 小红, 小华', '名字: 星星, 月亮, 太阳']}
-                expectedCount={3}
-                onComplete={(score) =>
-                  void handleGameComplete(exercise.id, score, score >= 50)
-                }
+                lessonId={lessonId}
+                exerciseId={exercise.id}
+                rounds={[
+                  {
+                    rawOutput:
+                      '有个小朋友叫小明, 他有个朋友叫小红, 还有个朋友叫小华',
+                    title: '叙述型乱输出',
+                    problem:
+                      'AI 没有返回逗号列表，而是把名字写进完整句子里。如果直接 split(",")，会得到整句片段而不是人名。',
+                    hint: 'Parser 会识别为「叙述型」，用正则 叫(名字) 逐个提取。',
+                    expectedNames: ['小明', '小红', '小华'],
+                  },
+                  {
+                    rawOutput:
+                      '名字：星星，月亮，太阳，云朵，彩虹，星星，月亮，太阳，云朵，彩虹',
+                    title: '带标签 + 重复项',
+                    problem:
+                      '输出带有「名字：」前缀、中文逗号，且每个名字重复了两遍。 naive 分割会得到 10 项而非 5 个唯一名字。',
+                    hint: 'Parser 会先清理前缀和标点，再 split，最后 dedupe 去重。',
+                    expectedNames: ['星星', '月亮', '太阳', '云朵', '彩虹'],
+                  },
+                ]}
               />
             )}
           </section>

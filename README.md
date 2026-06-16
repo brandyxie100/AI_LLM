@@ -12,6 +12,7 @@ A kid-friendly learning platform that teaches **LLM fundamentals**, **LangChain*
 | 🔗 LangChain core | 第二课：起名大师 2.0 | `PromptTemplate` → LLM → `OutputParser`, the classic naming-master chain |
 | 🔍 Intro RAG | 第三课：RAG 寻宝记 | Document → chunk → embed → retrieve → answer, with visible evidence |
 | 🔌 LLM providers | 第四课：多模型接入 | OpenAI, DeepSeek, Anthropic via LangChain |
+| ⚡ LangChain runtime | 第五课：事件标签与结构化输出 | `invoke` / `stream` / `batch` / `astream_events`, `with_structured_output` |
 
 ## Coder track (older students)
 
@@ -25,6 +26,7 @@ Each lesson includes **编程参考** panels with runnable Python from [`course_
 | 2.1 | `ch02_providers/2_1_openai.py` | OpenAI integration |
 | 2.2 | `ch02_providers/2_2_deepseek.py` | DeepSeek integration |
 | 2.3 | `ch02_providers/2_3_anthropic.py` | Anthropic integration |
+| 3.0–3.4 | `ch03_langchain_runtime/` | invoke, stream, batch, astream_events, structured output |
 
 ```bash
 cd course_code && pip install -r requirements.txt
@@ -42,6 +44,7 @@ Further reading: [LangChain Python Learn](https://docs.langchain.com/oss/python/
 | 🔧 **解析器修修乐** (Parser Fix-It) | Lesson 2 | Turn messy LLM text into a clean comma-separated list |
 | 🔎 **RAG 问答实验室** (RAG Playground) | Lesson 3 | Ask questions; see retrieved chunks and grounded answers |
 | 🏴‍☠️ **检索寻宝** (Retriever Treasure Hunt) | Lesson 3 | Find the most relevant chunk from a pile of decoys |
+| ⚡ **运行时实验室** (Events Lab) | Lesson 5 | Try invoke, stream, batch, astream_events, structured output live |
 
 ## Key features
 

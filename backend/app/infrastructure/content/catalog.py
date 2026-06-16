@@ -78,10 +78,13 @@ def get_demo_course(tenant_id: str) -> Course:
                         config={
                             "code_snippet_ids": ["1.2"],
                             "broken_outputs": [
-                                "小明, 小红, 小华",
-                                "名字: 星星, 月亮, 太阳",
+                                "有个小朋友叫小明, 他有个朋友叫小红, 还有个朋友叫小华",
+                                "名字：星星，月亮，太阳，云朵，彩虹，星星，月亮，太阳，云朵，彩虹",
                             ],
-                            "expected_count": 3,
+                            "expected_names_rounds": [
+                                ["小明", "小红", "小华"],
+                                ["星星", "月亮", "太阳", "云朵", "彩虹"],
+                            ],
                         },
                     ),
                 ],
@@ -161,6 +164,55 @@ def get_demo_course(tenant_id: str) -> Course:
                         title="2.3 Anthropic 接入",
                         description="用 ChatAnthropic 连接 Claude 模型。",
                         config={"code_snippet_ids": ["2.3"]},
+                    ),
+                ],
+            ),
+            Lesson(
+                id="lesson-langchain-events",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.LANGCHAIN_RUNTIME,
+                title="第五课：事件标签与结构化输出",
+                summary=(
+                    "学习 invoke / stream / batch / astream_events 四种调用方式，"
+                    "以及 with_structured_output 结构化输出。"
+                ),
+                order_index=5,
+                exercises=[
+                    Exercise(
+                        id="ex-events-lab",
+                        title="LangChain 运行时实验室",
+                        description=(
+                            "在浏览器中体验 invoke、stream、batch、"
+                            "astream_events 与 structured output。"
+                        ),
+                        config={
+                            "code_snippet_ids": ["3.0", "3.1", "3.2", "3.3", "3.4"],
+                            "default_question": "langchain是什么?",
+                        },
+                    ),
+                    Exercise(
+                        id="ex-invoke-demo",
+                        title="3.1 invoke 同步调用",
+                        description="一次性返回完整回答，最基础的调用方式。",
+                        config={"code_snippet_ids": ["3.1"]},
+                    ),
+                    Exercise(
+                        id="ex-stream-batch-demo",
+                        title="3.2 stream 与 batch",
+                        description="流式逐块输出 vs 批量处理多个问题。",
+                        config={"code_snippet_ids": ["3.2"]},
+                    ),
+                    Exercise(
+                        id="ex-astream-events-demo",
+                        title="3.3 标准化事件标签",
+                        description="astream_events(v2) 观测 on_chat_model_* 事件流。",
+                        config={"code_snippet_ids": ["3.3"]},
+                    ),
+                    Exercise(
+                        id="ex-structured-output-demo",
+                        title="3.4 结构化输出",
+                        description="with_structured_output 直接得到 Pydantic 对象。",
+                        config={"code_snippet_ids": ["3.4"]},
                     ),
                 ],
             ),

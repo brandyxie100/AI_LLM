@@ -86,8 +86,14 @@ export function NamingMasterLab({ lessonId, exerciseId, defaults }: NamingMaster
                 </span>
               ))}
             </div>
-            {result.used_mock && (
+            {result.used_mock ? (
               <p className="mt-2 text-xs text-gray-500">演示模式（未配置 API Key）</p>
+            ) : (
+              result.llm_provider && (
+                <p className="mt-2 text-xs text-green-700">
+                  已连接 {result.llm_provider} 模型，以上为真实生成结果
+                </p>
+              )
             )}
           </div>
           <ChainVisualizer trace={result.trace} />
