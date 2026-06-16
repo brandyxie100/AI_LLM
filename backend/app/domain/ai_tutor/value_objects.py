@@ -48,3 +48,4 @@ class RagQueryResult:
     trace: list[ChainTraceStep] = field(default_factory=list)
     used_mock: bool = False
     llm_provider: str | None = None
+    used_mock_embeddings: bool = False

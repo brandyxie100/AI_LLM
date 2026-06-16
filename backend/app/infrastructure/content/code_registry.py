@@ -17,6 +17,8 @@ STRUCTURED_OUTPUT_DOC = (
     "https://docs.langchain.com/oss/python/langchain/structured-output"
 )
 ASTREAM_EVENTS_DOC = "https://python.langchain.com/docs/how_to/streaming/#using-stream-events"
+EMBEDDINGS_DOC = "https://docs.langchain.com/oss/python/integrations/text_embedding/openai"
+SEMANTIC_SEARCH_DOC = "https://docs.langchain.com/oss/python/langchain/rag"
 
 
 @dataclass(frozen=True)
@@ -199,6 +201,53 @@ SNIPPETS: tuple[CodeSnippet, ...] = (
             "无需手写 OutputParser 解析自由文本。"
         ),
         doc_links=(("Structured output", STRUCTURED_OUTPUT_DOC),),
+    ),
+    CodeSnippet(
+        id="4.1",
+        title="Embeddings — 文字转向量",
+        chapter="ch04_semantic_search",
+        lesson_id="lesson-semantic-search",
+        source_file="ch04_semantic_search/4_1_embeddings.py",
+        explanation=(
+            "OpenAIEmbeddings 把句子变成固定长度的数字向量。"
+            "这是语义搜索的基础：意思相近，向量也相近。"
+        ),
+        doc_links=(("OpenAI Embeddings", EMBEDDINGS_DOC),),
+    ),
+    CodeSnippet(
+        id="4.2",
+        title="文档索引 — 切块 + Chroma",
+        chapter="ch04_semantic_search",
+        lesson_id="lesson-semantic-search",
+        source_file="ch04_semantic_search/4_2_document_index.py",
+        explanation=(
+            "索引流水线：Document → TextSplitter 切块 → Embeddings → Chroma 存储。"
+            "与 LangChain Learn 的 Semantic Search 教程一致。"
+        ),
+        doc_links=(("RAG / Semantic Search", SEMANTIC_SEARCH_DOC),),
+    ),
+    CodeSnippet(
+        id="4.3",
+        title="语义搜索 — similarity_search_with_score",
+        chapter="ch04_semantic_search",
+        lesson_id="lesson-semantic-search",
+        source_file="ch04_semantic_search/4_3_semantic_search.py",
+        explanation=(
+            "用自然语言提问，按向量相似度返回最相关的文档块及分数。"
+        ),
+        doc_links=(("RAG tutorial", SEMANTIC_SEARCH_DOC),),
+    ),
+    CodeSnippet(
+        id="4.4",
+        title="关键词 vs 语义搜索",
+        chapter="ch04_semantic_search",
+        lesson_id="lesson-semantic-search",
+        source_file="ch04_semantic_search/4_4_keyword_vs_semantic.py",
+        explanation=(
+            "对比字面匹配与语义匹配：问「更有创意」时，"
+            "关键词可能找不到，语义搜索能定位「温度参数」段落。"
+        ),
+        doc_links=(("LangChain Learn", LANGCHAIN_LEARN_URL),),
     ),
 )
 

@@ -30,6 +30,13 @@ def test_list_snippets_for_events_lesson_returns_five() -> None:
     assert ids == {"3.0", "3.1", "3.2", "3.3", "3.4"}
 
 
+def test_list_snippets_for_semantic_search_lesson_returns_four() -> None:
+    """Semantic search lesson includes chapter 4 snippets."""
+    snippets = list_snippets_for_lesson("lesson-semantic-search")
+    ids = {s.id for s in snippets}
+    assert ids == {"4.1", "4.2", "4.3", "4.4"}
+
+
 def test_snippet_code_loads_from_course_code_file() -> None:
     """Snippet body is read from course_code directory."""
     snippet = get_snippet("1.1")
@@ -38,6 +45,6 @@ def test_snippet_code_loads_from_course_code_file() -> None:
     assert "PromptTemplate" in snippet.code
 
 
-def test_list_all_snippets_has_twelve_entries() -> None:
-    """Registry exposes chapter 1–3 examples."""
-    assert len(list_all_snippets()) == 12
+def test_list_all_snippets_has_sixteen_entries() -> None:
+    """Registry exposes chapter 1–4 examples."""
+    assert len(list_all_snippets()) == 16

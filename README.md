@@ -1,6 +1,6 @@
 # 小小AI探险家 (Kid AI Education SaaS)
 
-A kid-friendly learning platform that teaches **LLM fundamentals**, **LangChain**, and **intro RAG** to primary school students. Lessons are short, visual, and game-based — with live chain visualizations that show how AI actually works under the hood.
+A kid-friendly learning platform that teaches **LLM fundamentals**, **LangChain**, and **intro RAG** to students ages 8–12 (game track) and **13+** (coder track with runnable Python).
 
 **Course:** 小小AI探险家 — learn big language models, LangChain chains, and RAG through play.
 
@@ -13,6 +13,7 @@ A kid-friendly learning platform that teaches **LLM fundamentals**, **LangChain*
 | 🔍 Intro RAG | 第三课：RAG 寻宝记 | Document → chunk → embed → retrieve → answer, with visible evidence |
 | 🔌 LLM providers | 第四课：多模型接入 | OpenAI, DeepSeek, Anthropic via LangChain |
 | ⚡ LangChain runtime | 第五课：事件标签与结构化输出 | `invoke` / `stream` / `batch` / `astream_events`, `with_structured_output` |
+| 🔎 Semantic search | 第六课：语义搜索 | Embeddings, Chroma indexing, keyword vs semantic retrieval |
 
 ## Coder track (older students)
 
@@ -27,6 +28,7 @@ Each lesson includes **编程参考** panels with runnable Python from [`course_
 | 2.2 | `ch02_providers/2_2_deepseek.py` | DeepSeek integration |
 | 2.3 | `ch02_providers/2_3_anthropic.py` | Anthropic integration |
 | 3.0–3.4 | `ch03_langchain_runtime/` | invoke, stream, batch, astream_events, structured output |
+| 4.1–4.4 | `ch04_semantic_search/` | Embeddings, Chroma index, semantic search, keyword compare |
 
 ```bash
 cd course_code && pip install -r requirements.txt
@@ -45,6 +47,7 @@ Further reading: [LangChain Python Learn](https://docs.langchain.com/oss/python/
 | 🔎 **RAG 问答实验室** (RAG Playground) | Lesson 3 | Ask questions; see retrieved chunks and grounded answers |
 | 🏴‍☠️ **检索寻宝** (Retriever Treasure Hunt) | Lesson 3 | Find the most relevant chunk from a pile of decoys |
 | ⚡ **运行时实验室** (Events Lab) | Lesson 5 | Try invoke, stream, batch, astream_events, structured output live |
+| 🔎 **语义搜索实验室** (Semantic Search Lab) | Lesson 6 | Side-by-side keyword vs semantic retrieval with scores |
 
 ## Key features
 
@@ -90,9 +93,18 @@ Set `OPENAI_API_KEY` in `.env` to use a live LLM. Leave it empty for demo/mock m
 | Course list | `/lessons` |
 | Lesson 1 — AI basics + Prompt Detective | `/lessons/lesson-llm-basics` |
 | Lesson 2 — 起名大师 + Parser Fix-It | `/lessons/lesson-naming-master` |
-| Lesson 3 — RAG lab + Treasure Hunt | `/lessons/lesson-intro-rag` |
+| Lesson 3 — RAG concept + Treasure Hunt (shared retrieval with L6) | `/lessons/lesson-intro-rag` |
 | Lesson 4 — OpenAI / DeepSeek / Anthropic | `/lessons/lesson-llm-providers` |
+| Lesson 5 — LangChain runtime (invoke, stream, events) | `/lessons/lesson-langchain-events` |
+| Lesson 6 — Semantic search (embeddings, keyword vs semantic) | `/lessons/lesson-semantic-search` |
 | Teacher dashboard | `/teacher` |
+
+**Learning paths** (on `/lessons`, display-only — `order_index` unchanged):
+
+- **Game path:** L1 → L2 → L3 (concepts first)
+- **Coder path:** L1 → L2 → L4 → L5 → L6 → L3 (mechanism before RAG recap)
+
+Lesson 3 teaches the RAG *concept* (retrieve then generate). Lesson 6 teaches the *retrieval mechanism*; both share `SemanticSearchService` and the same knowledge corpus.
 
 ## API (backend)
 

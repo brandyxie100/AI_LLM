@@ -97,6 +97,17 @@ export interface RagQueryResult {
   trace: ChainTraceStep[];
   used_mock: boolean;
   llm_provider?: string | null;
+  used_mock_embeddings?: boolean;
+}
+
+export type SemanticSearchMode = 'semantic' | 'keyword' | 'both';
+
+export interface SemanticSearchResult {
+  query: string;
+  semantic_results: RetrievalEvidence[];
+  keyword_results: RetrievalEvidence[];
+  used_mock_embeddings: boolean;
+  trace: ChainTraceStep[];
 }
 
 export interface ProgressRecord {
@@ -164,6 +175,16 @@ export function runLlmEvents(body: {
   questions?: string[];
 }): Promise<LlmEventsRunResult> {
   return request<LlmEventsRunResult>('/api/v1/ai/events/run', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function runSemanticSearch(body: {
+  query: string;
+  mode?: SemanticSearchMode;
+}): Promise<SemanticSearchResult> {
+  return request<SemanticSearchResult>('/api/v1/ai/semantic-search', {
     method: 'POST',
     body: JSON.stringify(body),
   });

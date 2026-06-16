@@ -28,6 +28,15 @@ Runnable Python examples for older students learning to code with LangChain.
 | `ch03_langchain_runtime/3_3_astream_events.py` | `astream_events(version="v2")` 标准化事件标签 |
 | `ch03_langchain_runtime/3_4_structured_output.py` | `with_structured_output()` Pydantic 结构化输出 |
 
+## Chapter 4 — 语义搜索 (Semantic Search)
+
+| File | Topic |
+|------|--------|
+| `ch04_semantic_search/4_1_embeddings.py` | `OpenAIEmbeddings` — text to vectors |
+| `ch04_semantic_search/4_2_document_index.py` | Split + Chroma indexing pipeline |
+| `ch04_semantic_search/4_3_semantic_search.py` | `similarity_search_with_score` |
+| `ch04_semantic_search/4_4_keyword_vs_semantic.py` | Keyword vs semantic comparison |
+
 ## Setup
 
 ```bash

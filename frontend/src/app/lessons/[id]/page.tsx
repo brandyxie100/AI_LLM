@@ -11,6 +11,7 @@ import { ParserFixItGame } from '@/components/ParserFixItGame';
 import { PromptDetectiveGame } from '@/components/PromptDetectiveGame';
 import { RagPlayground } from '@/components/RagPlayground';
 import { RetrieverTreasureHunt } from '@/components/RetrieverTreasureHunt';
+import { SemanticSearchLab } from '@/components/SemanticSearchLab';
 import { fetchLesson, submitAttempt, type Lesson } from '@/lib/api';
 import { DEMO_STUDENT_ID } from '@/lib/constants';
 
@@ -23,6 +24,10 @@ const SNIPPET_RUN_PATH: Record<string, string> = {
   '3.2': 'ch03_langchain_runtime/3_2_stream_and_batch.py',
   '3.3': 'ch03_langchain_runtime/3_3_astream_events.py',
   '3.4': 'ch03_langchain_runtime/3_4_structured_output.py',
+  '4.1': 'ch04_semantic_search/4_1_embeddings.py',
+  '4.2': 'ch04_semantic_search/4_2_document_index.py',
+  '4.3': 'ch04_semantic_search/4_3_semantic_search.py',
+  '4.4': 'ch04_semantic_search/4_4_keyword_vs_semantic.py',
 };
 
 export default function LessonDetailPage() {
@@ -64,7 +69,34 @@ export default function LessonDetailPage() {
   const snippets = lesson.code_snippets ?? [];
   const isProviderLesson = lesson.id === 'lesson-llm-providers';
   const isEventsLesson = lesson.id === 'lesson-langchain-events';
-  const isCodeOnlyLesson = isProviderLesson || isEventsLesson;
+  const isSemanticLesson = lesson.id === 'lesson-semantic-search';
+  const isRagConceptLesson = lesson.id === 'lesson-intro-rag';
+  const isCodeOnlyLesson = isProviderLesson || isEventsLesson || isSemanticLesson;
+
+  const lessonCrossLink =
+    isRagConceptLesson ? (
+      <div className="mb-6 rounded-xl border-l-4 border-green-500 bg-green-50 p-4 text-sm text-gray-700">
+        <p className="font-semibold text-green-800">推荐路径 · 先概念，后机制</p>
+        <p className="mt-1">
+          本课聚焦 RAG「开卷考试」流程。想搞懂检索怎么算相似度？学完可继续{' '}
+          <Link href="/lessons/lesson-semantic-search" className="font-medium text-kid-blue hover:underline">
+            第六课 · 语义搜索
+          </Link>
+          ；或按课程列表中的「编程进阶路径」先学 L4–L6 再回本课。
+        </p>
+      </div>
+    ) : isSemanticLesson ? (
+      <div className="mb-6 rounded-xl border-l-4 border-teal-600 bg-teal-50 p-4 text-sm text-gray-700">
+        <p className="font-semibold text-teal-800">与第三课共用检索引擎</p>
+        <p className="mt-1">
+          本课与{' '}
+          <Link href="/lessons/lesson-intro-rag" className="font-medium text-kid-purple hover:underline">
+            第三课 · RAG 概念
+          </Link>{' '}
+          使用同一知识库。若还没体验「检索 + 生成」完整流程，可先回第三课。
+        </p>
+      </div>
+    ) : null;
 
   return (
     <div>
@@ -86,6 +118,8 @@ export default function LessonDetailPage() {
           </button>
         )}
       </div>
+
+      {lessonCrossLink}
 
       {showCode && snippets.length > 0 && (
         <div className="mb-8">
@@ -130,6 +164,14 @@ export default function LessonDetailPage() {
                   </a>
                 </p>
               </div>
+            )}
+
+            {exercise.id === 'ex-semantic-search-lab' && (
+              <SemanticSearchLab
+                lessonId={lessonId}
+                exerciseId={exercise.id}
+                defaultQuery="怎么让AI回答更有创意？"
+              />
             )}
 
             {exercise.id === 'ex-events-lab' && (

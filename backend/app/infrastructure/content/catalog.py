@@ -93,8 +93,12 @@ def get_demo_course(tenant_id: str) -> Course:
                 id="lesson-intro-rag",
                 course_id=DEMO_COURSE_ID,
                 module=LessonModule.INTRO_RAG,
-                title="第三课：RAG 寻宝记",
-                summary="文档切块、检索、生成——让AI像开卷考试一样准确！",
+                title="第三课：RAG 寻宝记 — 先理解「开卷考试」",
+                summary=(
+                    "先检索再回答：看 AI 用了哪些资料当证据。"
+                    "检索与第六课语义搜索共用同一引擎；"
+                    "第六课会深入讲解 Embeddings 与关键词对比。"
+                ),
                 order_index=3,
                 exercises=[
                     Exercise(
@@ -213,6 +217,56 @@ def get_demo_course(tenant_id: str) -> Course:
                         title="3.4 结构化输出",
                         description="with_structured_output 直接得到 Pydantic 对象。",
                         config={"code_snippet_ids": ["3.4"]},
+                    ),
+                ],
+            ),
+            Lesson(
+                id="lesson-semantic-search",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.SEMANTIC_SEARCH,
+                title="第六课：语义搜索 — 按「意思」找资料",
+                summary=(
+                    "学习 Embeddings 把文字变成向量，对比关键词与语义检索。"
+                    "第三课 RAG 的检索步骤与本课共用引擎；"
+                    "这里深入理解「相似度」如何计算。"
+                ),
+                order_index=6,
+                exercises=[
+                    Exercise(
+                        id="ex-semantic-search-lab",
+                        title="语义搜索实验室",
+                        description=(
+                            "并排对比关键词搜索与语义搜索，"
+                            "理解「按意思找资料」与字面匹配的区别。"
+                        ),
+                        config={
+                            "code_snippet_ids": ["4.1", "4.2", "4.3", "4.4"],
+                            "default_query": "怎么让AI回答更有创意？",
+                        },
+                    ),
+                    Exercise(
+                        id="ex-embeddings-demo",
+                        title="4.1 Embeddings 向量化",
+                        description="OpenAIEmbeddings 把文本变成数字向量。",
+                        config={"code_snippet_ids": ["4.1"]},
+                    ),
+                    Exercise(
+                        id="ex-index-demo",
+                        title="4.2 文档索引",
+                        description="切块 + Embedding + Chroma 索引流水线。",
+                        config={"code_snippet_ids": ["4.2"]},
+                    ),
+                    Exercise(
+                        id="ex-semantic-demo",
+                        title="4.3 语义搜索",
+                        description="similarity_search_with_score 按相似度检索。",
+                        config={"code_snippet_ids": ["4.3"]},
+                    ),
+                    Exercise(
+                        id="ex-compare-demo",
+                        title="4.4 关键词对比",
+                        description="同一问题，两种搜索方式的结果差异。",
+                        config={"code_snippet_ids": ["4.4"]},
                     ),
                 ],
             ),

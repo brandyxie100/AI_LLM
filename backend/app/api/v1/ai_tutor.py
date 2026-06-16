@@ -7,6 +7,7 @@ from app.api.deps import (
     get_naming_service,
     get_parser_fixit_service,
     get_rag_service,
+    get_semantic_search_service,
     get_tenant_id,
 )
 from app.api.schemas import (
@@ -21,11 +22,14 @@ from app.api.schemas import (
     RagQueryRequest,
     RagQueryResponse,
     RetrievalEvidenceDTO,
+    SemanticSearchRequest,
+    SemanticSearchResponse,
 )
 from app.infrastructure.ai.llm_events import LlmEventsService
 from app.infrastructure.ai.naming_master import NamingMasterService
 from app.infrastructure.ai.parser_fixit import ParserFixItService
 from app.infrastructure.ai.rag_service import RagService
+from app.infrastructure.ai.semantic_search import SemanticSearchService
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
@@ -116,6 +120,42 @@ async def run_llm_events(
     )
 
 
+@router.post("/semantic-search", response_model=SemanticSearchResponse)
+async def run_semantic_search(
+    body: SemanticSearchRequest,
+    tenant_id: str = Depends(get_tenant_id),
+    service: SemanticSearchService = Depends(get_semantic_search_service),
+) -> SemanticSearchResponse:
+    """Compare keyword vs semantic (embedding) search over kid-safe corpus."""
+    try:
+        result = await service.search(
+            tenant_id=tenant_id,
+            query=body.query,
+            mode=body.mode,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    def _to_dto(items: list) -> list[RetrievalEvidenceDTO]:
+        return [
+            RetrievalEvidenceDTO(
+                chunk_id=e.chunk_id,
+                content=e.content,
+                score=e.score,
+                document_title=e.document_title,
+            )
+            for e in items
+        ]
+
+    return SemanticSearchResponse(
+        query=result.query,
+        semantic_results=_to_dto(result.semantic_results),
+        keyword_results=_to_dto(result.keyword_results),
+        used_mock_embeddings=result.used_mock_embeddings,
+        trace=[ChainTraceStepDTO(**step.__dict__) for step in result.trace],
+    )
+
+
 @router.post("/rag/query", response_model=RagQueryResponse)
 async def rag_query(
     body: RagQueryRequest,
@@ -143,4 +183,5 @@ async def rag_query(
         trace=[ChainTraceStepDTO(**step.__dict__) for step in result.trace],
         used_mock=result.used_mock,
         llm_provider=result.llm_provider,
+        used_mock_embeddings=result.used_mock_embeddings,
     )

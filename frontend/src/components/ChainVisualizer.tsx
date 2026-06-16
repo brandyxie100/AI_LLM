@@ -14,6 +14,9 @@ const STEP_COLORS: Record<string, string> = {
   normalize: 'bg-sky-500',
   extract: 'bg-violet-500',
   dedupe: 'bg-teal-500',
+  embed: 'bg-indigo-500',
+  semantic: 'bg-teal-500',
+  keyword: 'bg-orange-400',
   validate: 'bg-kid-green',
 };
 

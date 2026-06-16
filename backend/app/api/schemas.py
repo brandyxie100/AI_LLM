@@ -119,6 +119,13 @@ class LlmEventsRunResponse(BaseModel):
     trace: list[ChainTraceStepDTO] = Field(default_factory=list)
 
 
+class SemanticSearchRequest(BaseModel):
+    """Semantic search lab input."""
+
+    query: str = Field(min_length=1, max_length=500)
+    mode: Literal["semantic", "keyword", "both"] = "both"
+
+
 class RagQueryRequest(BaseModel):
     """RAG query input."""
 
@@ -134,6 +141,16 @@ class RetrievalEvidenceDTO(BaseModel):
     document_title: str
 
 
+class SemanticSearchResponse(BaseModel):
+    """Semantic search lab output."""
+
+    query: str
+    semantic_results: list[RetrievalEvidenceDTO]
+    keyword_results: list[RetrievalEvidenceDTO]
+    used_mock_embeddings: bool
+    trace: list[ChainTraceStepDTO] = Field(default_factory=list)
+
+
 class RagQueryResponse(BaseModel):
     """RAG query output."""
 
@@ -143,6 +160,7 @@ class RagQueryResponse(BaseModel):
     trace: list[ChainTraceStepDTO]
     used_mock: bool
     llm_provider: str | None = None
+    used_mock_embeddings: bool = False
 
 
 class SubmitAttemptRequest(BaseModel):

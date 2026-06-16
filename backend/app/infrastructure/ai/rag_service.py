@@ -2,8 +2,6 @@
 
 import time
 
-from langchain_core.prompts import PromptTemplate
-
 from app.config import settings
 from app.domain.ai_tutor.value_objects import ChainTraceStep, RagQueryResult
 from app.infrastructure.ai.llm_provider import invoke_chat_with_fallback
@@ -12,43 +10,8 @@ from app.infrastructure.ai.safety import (
     check_input_safe,
     sanitize_for_kids,
 )
+from app.infrastructure.ai.semantic_search import SemanticSearchService
 from app.infrastructure.ai.token_usage import extract_token_usage
-from app.infrastructure.ai.vector_store import InMemoryVectorStore
-
-RAG_KNOWLEDGE_BASE: list[tuple[str, str, str]] = [
-    (
-        "doc-llm-basics",
-        "什么是大语言模型",
-        "大语言模型就像一个读过很多书的聪明助手。"
-        "它通过阅读大量文字来学习语言规律。"
-        "当你问它问题时，它会根据学过的知识来回答。"
-        "温度参数就像创意开关：温度低回答更稳定，温度高回答更有创意。",
-    ),
-    (
-        "doc-prompt",
-        "什么是提示词",
-        "提示词就是你给AI的指令或问题。"
-        "好的提示词要清楚、具体，最好有例子。"
-        "比如：请用三个词描述太阳，就像描述一个温暖的朋友。"
-        "提示词越清楚，AI的回答就越符合你的期望。",
-    ),
-    (
-        "doc-rag",
-        "什么是RAG检索增强",
-        "RAG是检索增强生成的缩写。"
-        "AI先从知识库中找到相关的资料片段，再基于这些资料来回答。"
-        "这样回答更准确，就像开卷考试一样。"
-        "步骤是：文档切块、向量化、检索相似内容、生成答案。",
-    ),
-    (
-        "doc-chain",
-        "什么是LangChain链",
-        "LangChain链是把多个步骤串联起来。"
-        "比如：提示词模板 → 大模型 → 输出解析器。"
-        "每一步的输出是下一步的输入。"
-        "链让AI应用像工厂流水线一样有条理。",
-    ),
-]
 
 MOCK_ANSWERS: dict[str, str] = {
     "大语言模型": "大语言模型是一个读过很多书的AI助手，它能理解你的话并给出回答！📚",
@@ -59,36 +22,47 @@ MOCK_ANSWERS: dict[str, str] = {
 
 
 class RagService:
-    """RAG pipeline for kid education content."""
+    """RAG pipeline: semantic retrieve (shared with Lesson 6) → generate."""
 
-    def __init__(self, vector_store: InMemoryVectorStore | None = None) -> None:
-        self._store = vector_store or InMemoryVectorStore()
-        self._initialized = False
-
-    def _ensure_seeded(self, tenant_id: str) -> None:
-        """Load knowledge base once per tenant."""
-        if self._initialized:
-            return
-        self._store.add_documents(tenant_id, RAG_KNOWLEDGE_BASE)
-        self._initialized = True
+    def __init__(
+        self,
+        semantic_search: SemanticSearchService | None = None,
+    ) -> None:
+        self._semantic_search = semantic_search or SemanticSearchService()
 
     async def query(self, tenant_id: str, question: str) -> RagQueryResult:
-        """Run RAG query with retrieval evidence."""
+        """Run RAG query with retrieval evidence from semantic search."""
         is_safe, reason = check_input_safe(question)
         if not is_safe:
             raise ValueError(reason)
 
-        self._ensure_seeded(tenant_id)
+        safe_question = sanitize_for_kids(question)
         trace: list[ChainTraceStep] = []
 
         retrieve_start = time.perf_counter()
-        evidence = self._store.search(tenant_id, question, top_k=3)
+        search_result = await self._semantic_search.search(
+            tenant_id=tenant_id,
+            query=safe_question,
+            mode="semantic",
+            top_k=3,
+        )
+        evidence = search_result.semantic_results
         context = "\n".join(e.content for e in evidence)
+        retriever_suffix = (
+            " · 演示向量"
+            if search_result.used_mock_embeddings
+            else " · OpenAI Embeddings"
+        )
         trace.append(
             ChainTraceStep(
                 step="retrieve",
-                label="检索器 Retriever",
-                input_data=question,
+                label=f"检索器 Retriever (语义搜索){retriever_suffix}",
+                explanation=(
+                    "与第六课相同的语义检索：先把问题变成向量，"
+                    "再按相似度从知识库找资料片段。"
+                    "配置 API Key 后自动使用真实 Embeddings。"
+                ),
+                input_data=safe_question,
                 output_data=context or "(无匹配)",
                 duration_ms=int((time.perf_counter() - retrieve_start) * 1000),
             )
@@ -99,12 +73,12 @@ class RagService:
         token_usage: int | None = None
         llm_provider: str | None = None
         if used_mock:
-            answer = _mock_answer(question, context)
+            answer = _mock_answer(safe_question, context)
         else:
             prompt = (
                 f"{KID_SYSTEM_PROMPT}\n\n"
                 f"参考资料：\n{context}\n\n"
-                f"学生问题：{question}\n"
+                f"学生问题：{safe_question}\n"
                 "请基于参考资料用简单中文回答，不超过100字。"
             )
             chat_result = await invoke_chat_with_fallback([("human", prompt)])
@@ -121,6 +95,7 @@ class RagService:
                     if used_mock
                     else f" ({llm_provider})"
                 ),
+                explanation="把检索到的资料交给大模型，生成基于证据的回答。",
                 input_data=context[:200],
                 output_data=answer[:200],
                 duration_ms=int((time.perf_counter() - llm_start) * 1000),
@@ -130,11 +105,12 @@ class RagService:
 
         return RagQueryResult(
             answer=sanitize_for_kids(answer),
-            question=question,
+            question=safe_question,
             evidence=evidence,
             trace=trace,
             used_mock=used_mock,
             llm_provider=llm_provider,
+            used_mock_embeddings=search_result.used_mock_embeddings,
         )
 
 
