@@ -30,6 +30,7 @@ class LessonModule(StrEnum):
     LLM_BASICS = "llm_basics"
     LANGCHAIN_CORE = "langchain_core"
     INTRO_RAG = "intro_rag"
+    LLM_PROVIDERS = "llm_providers"
 
 
 class GameType(StrEnum):

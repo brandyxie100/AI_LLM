@@ -28,6 +28,7 @@ def get_demo_course(tenant_id: str) -> Course:
                         description="选出更好的提示词，让AI给出更棒的回答！",
                         game_type=GameType.PROMPT_DETECTIVE,
                         config={
+                            "code_snippet_ids": ["1.0"],
                             "rounds": [
                                 {
                                     "prompt_a": "写点东西",
@@ -61,6 +62,7 @@ def get_demo_course(tenant_id: str) -> Course:
                         title="起名大师互动",
                         description="输入国家和示例名字，看LangChain链如何工作！",
                         config={
+                            "code_snippet_ids": ["1.1", "1.2", "1.3"],
                             "defaults": {
                                 "country": "中国",
                                 "boy": "狗蛋",
@@ -74,6 +76,7 @@ def get_demo_course(tenant_id: str) -> Course:
                         description="把乱糟糟的AI输出修成整齐的列表！",
                         game_type=GameType.OUTPUT_PARSER_FIXIT,
                         config={
+                            "code_snippet_ids": ["1.2"],
                             "broken_outputs": [
                                 "小明, 小红, 小华",
                                 "名字: 星星, 月亮, 太阳",
@@ -130,6 +133,34 @@ def get_demo_course(tenant_id: str) -> Course:
                                 },
                             ]
                         },
+                    ),
+                ],
+            ),
+            Lesson(
+                id="lesson-llm-providers",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.LLM_PROVIDERS,
+                title="第四课：多模型接入",
+                summary="学习 OpenAI、DeepSeek、Anthropic 的 LangChain 接入方式。",
+                order_index=4,
+                exercises=[
+                    Exercise(
+                        id="ex-openai-connect",
+                        title="2.1 OpenAI 接入",
+                        description="用 ChatOpenAI 连接 OpenAI 模型，一行 invoke 即可对话。",
+                        config={"code_snippet_ids": ["2.1"]},
+                    ),
+                    Exercise(
+                        id="ex-deepseek-connect",
+                        title="2.2 DeepSeek 接入",
+                        description="用 ChatDeepSeek 体验国产推理模型。",
+                        config={"code_snippet_ids": ["2.2"]},
+                    ),
+                    Exercise(
+                        id="ex-anthropic-connect",
+                        title="2.3 Anthropic 接入",
+                        description="用 ChatAnthropic 连接 Claude 模型。",
+                        config={"code_snippet_ids": ["2.3"]},
                     ),
                 ],
             ),

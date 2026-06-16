@@ -21,6 +21,21 @@ class LessonExerciseDTO(BaseModel):
     title: str
     description: str
     game_type: str | None = None
+    code_snippet_ids: list[str] = Field(default_factory=list)
+
+
+class CodeSnippetDTO(BaseModel):
+    """Reference code snippet for coder track."""
+
+    id: str
+    title: str
+    chapter: str
+    lesson_id: str
+    source_file: str
+    language: str
+    code: str
+    explanation: str
+    doc_links: list[dict[str, str]] = Field(default_factory=list)
 
 
 class LessonDTO(BaseModel):
@@ -33,6 +48,7 @@ class LessonDTO(BaseModel):
     summary: str
     order_index: int
     exercises: list[LessonExerciseDTO] = Field(default_factory=list)
+    code_snippets: list[CodeSnippetDTO] = Field(default_factory=list)
 
 
 class NamingMasterRequest(BaseModel):

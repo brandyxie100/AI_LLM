@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
+import { CodeReferenceList } from '@/components/CodeReferencePanel';
 import { NamingMasterLab } from '@/components/NamingMasterLab';
 import { ParserFixItGame } from '@/components/ParserFixItGame';
 import { PromptDetectiveGame } from '@/components/PromptDetectiveGame';
@@ -17,6 +18,7 @@ export default function LessonDetailPage() {
   const lessonId = params.id as string;
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showCode, setShowCode] = useState(true);
 
   useEffect(() => {
     fetchLesson(lessonId)
@@ -47,19 +49,76 @@ export default function LessonDetailPage() {
     return <p>加载课程...</p>;
   }
 
+  const snippets = lesson.code_snippets ?? [];
+  const isProviderLesson = lesson.id === 'lesson-llm-providers';
+
   return (
     <div>
       <Link href="/lessons" className="mb-4 inline-block text-kid-purple hover:underline">
         ← 返回课程列表
       </Link>
-      <h1 className="mb-2 text-3xl font-bold">{lesson.title}</h1>
-      <p className="mb-8 text-gray-600">{lesson.summary}</p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="mb-2 text-3xl font-bold">{lesson.title}</h1>
+          <p className="text-gray-600">{lesson.summary}</p>
+        </div>
+        {snippets.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowCode((v) => !v)}
+            className="rounded-xl border-2 border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold text-white"
+          >
+            {showCode ? '隐藏编程参考 💻' : '显示编程参考 💻'}
+          </button>
+        )}
+      </div>
+
+      {showCode && snippets.length > 0 && (
+        <div className="mb-8">
+          <CodeReferenceList snippets={snippets} />
+        </div>
+      )}
 
       <div className="space-y-8">
         {lesson.exercises.map((exercise) => (
           <section key={exercise.id}>
             <h2 className="mb-4 text-xl font-bold">{exercise.title}</h2>
             <p className="mb-4 text-gray-600">{exercise.description}</p>
+
+            {showCode && exercise.code_snippet_ids && exercise.code_snippet_ids.length > 0 && (
+              <div className="mb-6">
+                <CodeReferenceList
+                  snippets={snippets}
+                  filterIds={exercise.code_snippet_ids}
+                />
+              </div>
+            )}
+
+            {isProviderLesson && (
+              <div className="mb-4 rounded-xl bg-blue-50 p-4 text-sm text-gray-700">
+                <p className="mb-2 font-medium">
+                  在终端运行配套代码（需配置对应 API Key）：
+                </p>
+                <code className="block rounded bg-white p-2 text-xs">
+                  cd course_code && python {exercise.code_snippet_ids?.[0] === '2.1'
+                    ? 'ch02_providers/2_1_openai.py'
+                    : exercise.code_snippet_ids?.[0] === '2.2'
+                      ? 'ch02_providers/2_2_deepseek.py'
+                      : 'ch02_providers/2_3_anthropic.py'}
+                </code>
+                <p className="mt-2 text-xs text-gray-500">
+                  官方指南：
+                  <a
+                    href="https://docs.langchain.com/oss/python/learn"
+                    className="ml-1 text-kid-blue hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LangChain Python Learn ↗
+                  </a>
+                </p>
+              </div>
+            )}
 
             {exercise.id === 'ex-naming-master' && (
               <NamingMasterLab

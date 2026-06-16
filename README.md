@@ -1,2 +1,139 @@
-# AI_LLM
-Teach kids learn knowledge about AI LLM
+# 小小AI探险家 (Kid AI Education SaaS)
+
+A kid-friendly learning platform that teaches **LLM fundamentals**, **LangChain**, and **intro RAG** to primary school students. Lessons are short, visual, and game-based — with live chain visualizations that show how AI actually works under the hood.
+
+**Course:** 小小AI探险家 — learn big language models, LangChain chains, and RAG through play.
+
+## What students learn
+
+| Module | Lesson | Core concepts |
+|--------|--------|---------------|
+| 🤖 LLM basics | 第一课：认识AI小助手 | What an LLM is, temperature as a “creativity dial”, good vs. vague prompts |
+| 🔗 LangChain core | 第二课：起名大师 2.0 | `PromptTemplate` → LLM → `OutputParser`, the classic naming-master chain |
+| 🔍 Intro RAG | 第三课：RAG 寻宝记 | Document → chunk → embed → retrieve → answer, with visible evidence |
+| 🔌 LLM providers | 第四课：多模型接入 | OpenAI, DeepSeek, Anthropic via LangChain |
+
+## Coder track (older students)
+
+Each lesson includes **编程参考** panels with runnable Python from [`course_code/`](course_code/):
+
+| Section | File | LangChain APIs |
+|---------|------|----------------|
+| 1.1 | `ch01_naming_master/1_1_prompt_and_chat.py` | `PromptTemplate`, `ChatOpenAI` |
+| 1.2 | `ch01_naming_master/1_2_output_parser.py` | `BaseOutputParser` |
+| 1.3 | `ch01_naming_master/1_3_full_chain.py` | `OpenAI` + parser chain |
+| 2.1 | `ch02_providers/2_1_openai.py` | OpenAI integration |
+| 2.2 | `ch02_providers/2_2_deepseek.py` | DeepSeek integration |
+| 2.3 | `ch02_providers/2_3_anthropic.py` | Anthropic integration |
+
+```bash
+cd course_code && pip install -r requirements.txt
+python ch01_naming_master/1_1_prompt_and_chat.py
+```
+
+Further reading: [LangChain Python Learn](https://docs.langchain.com/oss/python/learn)
+
+## Interactive mini-games
+
+| Game | Where | What it teaches |
+|------|-------|-----------------|
+| 🕵️ **提示词侦探** (Prompt Detective) | Lesson 1 | Pick the clearer prompt — specific beats vague |
+| ✨ **起名大师互动** (Naming Master Lab) | Lesson 2 | Run a real LangChain chain; watch each step animate |
+| 🔧 **解析器修修乐** (Parser Fix-It) | Lesson 2 | Turn messy LLM text into a clean comma-separated list |
+| 🔎 **RAG 问答实验室** (RAG Playground) | Lesson 3 | Ask questions; see retrieved chunks and grounded answers |
+| 🏴‍☠️ **检索寻宝** (Retriever Treasure Hunt) | Lesson 3 | Find the most relevant chunk from a pile of decoys |
+
+## Key features
+
+- **LangChain chain visualizer** — step-by-step flow: prompt → model → parser (or retrieve → generate), with latency and optional token counts
+- **RAG with evidence cards** — students see which knowledge snippets the AI used before it answers
+- **Teacher dashboard** — per-student progress, scores, completion, and time on task
+- **Kid-safe by design** — age-appropriate system prompts, banned-topic filtering, sanitized outputs
+- **Demo mode** — works without an API key using a mock LLM (great for classrooms)
+- **Multi-tenant ready** — all data scoped by `tenant_id` with isolation tests
+
+## Tech stack
+
+| Layer | Stack |
+|-------|--------|
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS |
+| Backend | FastAPI, SQLAlchemy (async), LangChain |
+| Database | SQLite (local dev); PostgreSQL-ready |
+| Tests | pytest (backend), Jest + RTL (frontend) |
+
+## Quick start
+
+```bash
+cp .env.example .env
+make install
+
+# Terminal 1 — API at http://localhost:8000
+make backend
+
+# Terminal 2 — app at http://localhost:3000
+make frontend
+
+# Optional: seed demo progress for the teacher dashboard
+make seed
+```
+
+Set `OPENAI_API_KEY` in `.env` to use a live LLM. Leave it empty for demo/mock mode.
+
+## App routes
+
+| Page | URL |
+|------|-----|
+| Home | `/` |
+| Course list | `/lessons` |
+| Lesson 1 — AI basics + Prompt Detective | `/lessons/lesson-llm-basics` |
+| Lesson 2 — 起名大师 + Parser Fix-It | `/lessons/lesson-naming-master` |
+| Lesson 3 — RAG lab + Treasure Hunt | `/lessons/lesson-intro-rag` |
+| Lesson 4 — OpenAI / DeepSeek / Anthropic | `/lessons/lesson-llm-providers` |
+| Teacher dashboard | `/teacher` |
+
+## API (backend)
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /health` | Health check |
+| `GET /api/v1/lessons` | List lessons |
+| `GET /api/v1/lessons/{id}` | Lesson detail + reference code snippets |
+| `GET /api/v1/code-snippets` | All course reference code |
+| `GET /api/v1/code-snippets/{id}` | One snippet (e.g. `2.1`) |
+| `POST /api/v1/ai/naming-master` | Run 起名大师 chain (returns trace) |
+| `POST /api/v1/ai/rag/query` | RAG query with evidence |
+| `POST /api/v1/learning/attempts` | Submit exercise attempt |
+| `GET /api/v1/learning/teacher/dashboard` | Teacher progress view |
+
+Headers: `X-Tenant-Id` (default demo tenant), `X-User-Role: teacher` for the dashboard.
+
+Interactive API docs: http://localhost:8000/docs
+
+## Project layout
+
+```
+AI_LLM/
+├── course_code/      # Runnable LangChain reference scripts (§1.1–2.3)
+├── backend/          # FastAPI + LangChain (DDD layers)
+├── frontend/         # Next.js student UI + teacher dashboard
+├── docs/             # MVP scope, architecture, operations
+├── Makefile          # install, lint, test, dev, seed
+└── .github/workflows # CI (lint, test, build)
+```
+
+## Development
+
+```bash
+make lint    # ruff, mypy, eslint, tsc
+make test    # pytest + jest (≥80% backend coverage)
+```
+
+## Documentation
+
+- [MVP scope](docs/01-mvp-scope.md)
+- [Architecture](docs/02-architecture.md)
+- [Operations & deployment](docs/03-operations.md)
+
+## License
+
+Educational use — see project maintainers for licensing details.

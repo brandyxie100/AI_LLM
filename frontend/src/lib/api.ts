@@ -14,6 +14,19 @@ export interface LessonExercise {
   title: string;
   description: string;
   game_type: string | null;
+  code_snippet_ids?: string[];
+}
+
+export interface CodeSnippet {
+  id: string;
+  title: string;
+  chapter: string;
+  lesson_id: string;
+  source_file: string;
+  language: string;
+  code: string;
+  explanation: string;
+  doc_links: Array<{ title: string; url: string }>;
 }
 
 export interface Lesson {
@@ -24,6 +37,7 @@ export interface Lesson {
   summary: string;
   order_index: number;
   exercises: LessonExercise[];
+  code_snippets?: CodeSnippet[];
 }
 
 export interface NamingMasterResult {
@@ -130,4 +144,8 @@ export function fetchTeacherDashboard(): Promise<TeacherDashboard> {
       'X-User-Role': 'teacher',
     },
   });
+}
+
+export function fetchAllCodeSnippets(): Promise<CodeSnippet[]> {
+  return request<CodeSnippet[]>('/api/v1/code-snippets');
 }

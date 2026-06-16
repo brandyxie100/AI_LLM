@@ -32,12 +32,34 @@ async def test_rag_query_endpoint_returns_evidence(client) -> None:
 
 
 @pytest.mark.asyncio
-async def test_list_lessons_returns_three_modules(client) -> None:
-    """Lessons API returns MVP course modules."""
+async def test_list_lessons_returns_four_modules(client) -> None:
+    """Lessons API returns MVP course modules including providers."""
     response = await client.get(
         "/api/v1/lessons",
         headers={"X-Tenant-Id": "demo-tenant-001"},
     )
     assert response.status_code == 200
     lessons = response.json()
-    assert len(lessons) == 3
+    assert len(lessons) == 4
+
+
+@pytest.mark.asyncio
+async def test_code_snippets_api_returns_openai_example(client) -> None:
+    """Code snippets API returns reference source for OpenAI integration."""
+    response = await client.get("/api/v1/code-snippets/2.1")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["id"] == "2.1"
+    assert "ChatOpenAI" in data["code"]
+
+
+@pytest.mark.asyncio
+async def test_lesson_detail_includes_code_snippets(client) -> None:
+    """Lesson detail includes attached reference code."""
+    response = await client.get(
+        "/api/v1/lessons/lesson-naming-master",
+        headers={"X-Tenant-Id": "demo-tenant-001"},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["code_snippets"]) == 3
