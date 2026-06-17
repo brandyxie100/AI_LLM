@@ -14,8 +14,8 @@ A kid-friendly SaaS platform (primary school, Chinese-first) that teaches LLM fu
 | **Module 4** | LLM providers — OpenAI, DeepSeek, Anthropic |
 | **Module 5** | LangChain runtime — invoke, stream, batch, `astream_events`, structured output |
 | **Module 6** | Semantic search — Embeddings, keyword vs semantic retrieval |
-| **Module 7** | RAG Agent — `@tool`, `create_agent`, when to search vs answer *(in development)* |
-| **Games** | Prompt Detective, Retriever Treasure Hunt, Output Parser Fix-It, Events Lab, Semantic Search Lab, RagAgentLab *(L7)* |
+| **Module 7** | RAG Agent — `@tool`, `create_agent`, when to search vs answer |
+| **Games** | Prompt Detective, Retriever Treasure Hunt, Output Parser Fix-It, Events Lab, Semantic Search Lab, RagAgentLab |
 | **Teacher view** | Per-student progress, completion, accuracy |
 | **Safety** | Age-appropriate prompts, banned-topic filter, response guardrails |
 | **Multi-tenant** | `tenant_id` on all data; isolation tests required |
@@ -52,7 +52,8 @@ A kid-friendly SaaS platform (primary school, Chinese-first) that teaches LLM fu
 - Stack: Next.js frontend + FastAPI backend + LangChain.
 - OpenAI-compatible API optional; mock LLM when no API key.
 
-## Lesson 7 (in development)
+## Lesson 7
 
-RAG Agent module is tracked on branch `feature/shared-rag-agent-lesson7`.  
-Roadmap: [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md).
+RAG Agent module: `@tool`, `create_agent`, `RagAgentLab`, and `POST /api/v1/ai/rag-agent/chat`.  
+Roadmap: [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md).  
+Pedagogy: [docs/05-lesson3-6-7-pedagogy.ipynb](docs/05-lesson3-6-7-pedagogy.ipynb).

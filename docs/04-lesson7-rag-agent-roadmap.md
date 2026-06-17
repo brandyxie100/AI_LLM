@@ -4,7 +4,7 @@
 
 | Field | Value |
 |-------|--------|
-| **State** | **In development** |
+| **State** | **MVP implemented** (course code + backend + frontend + tests) |
 | **Branch** | `feature/shared-rag-agent-lesson7` |
 | **Base** | Branched from L1–L6 work (`feature/optimization-parser-fixit-live`); merge L6 → `main` before L7 PR |
 | **Lesson ID** | `lesson-rag-agent` |
@@ -98,13 +98,13 @@ python ch05_rag_agent/5_1_define_tool.py
 
 Use this order (test-first per project workflow):
 
-- [ ] **Phase 1 — Course code:** `ch05_rag_agent/5_1`–`5_4` runnable scripts ✅
-- [ ] **Phase 2 — Domain & service:** `RagAgentService`, tool wrapping `SemanticSearchService.search`
-- [ ] **Phase 3 — API:** `POST /api/v1/ai/rag-agent/chat` + schemas + integration tests
-- [ ] **Phase 4 — Content:** catalog, `code_registry`, snippet files on disk
-- [ ] **Phase 5 — Frontend:** `RagAgentLab`, lesson page, API types
-- [ ] **Phase 6 — Docs & paths:** README, `learningPaths`, pedagogy notebook, architecture
-- [ ] **Phase 7 — CI:** `ruff`, `mypy`, pytest (≥80% coverage), update lesson count tests (`7` lessons)
+- [x] **Phase 1 — Course code:** `ch05_rag_agent/5_1`–`5_4` runnable scripts
+- [x] **Phase 2 — Domain & service:** `RagAgentService`, tool wrapping `SemanticSearchService.search`
+- [x] **Phase 3 — API:** `POST /api/v1/ai/rag-agent/chat` + schemas + integration tests
+- [x] **Phase 4 — Content:** catalog, `code_registry`, snippet files on disk
+- [x] **Phase 5 — Frontend:** `RagAgentLab`, lesson page, API types
+- [x] **Phase 6 — Docs & paths:** README, `learningPaths`, pedagogy notebook, architecture
+- [x] **Phase 7 — CI:** `ruff`, `mypy`, pytest (≥80% coverage), lesson count tests (`7` lessons)
 
 ---
 
@@ -126,7 +126,7 @@ X-Tenant-Id: demo-tenant-001
 }
 ```
 
-Demo mode (no API key): return friendly message that tool calling requires a configured LLM.
+Demo mode (no API key): rule-based mock — greetings skip search; knowledge questions call `search_knowledge_base` with demo embeddings (same as L3/L6).
 
 ---
 
