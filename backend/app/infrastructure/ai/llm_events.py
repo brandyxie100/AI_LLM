@@ -23,7 +23,7 @@ MOCK_BATCH_ANSWERS = [
     "LangChain 由 Harrison Chase 等人创建。",
     "常见竞品包括 LlamaIndex、Semantic Kernel 等。",
 ]
-MOCK_STRUCTURED = {
+MOCK_STRUCTURED: dict[str, object] = {
     "title": "LangChain 入门",
     "summary": "LangChain 像搭积木一样连接 AI 模型和应用。",
     "key_features": ["提示词模板", "模型调用", "链式组合"],

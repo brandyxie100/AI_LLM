@@ -11,7 +11,11 @@ A kid-friendly SaaS platform (primary school, Chinese-first) that teaches LLM fu
 | **Module 1** | LLM basics — temperature, prompts, model role |
 | **Module 2** | LangChain — PromptTemplate, output parser, chain (`起名大师 2.0`) |
 | **Module 3** | Intro RAG — chunk → embed → retrieve → answer with evidence |
-| **Games** | Prompt Detective, Retriever Treasure Hunt, Output Parser Fix-It |
+| **Module 4** | LLM providers — OpenAI, DeepSeek, Anthropic |
+| **Module 5** | LangChain runtime — invoke, stream, batch, `astream_events`, structured output |
+| **Module 6** | Semantic search — Embeddings, keyword vs semantic retrieval |
+| **Module 7** | RAG Agent — `@tool`, `create_agent`, when to search vs answer |
+| **Games** | Prompt Detective, Retriever Treasure Hunt, Output Parser Fix-It, Events Lab, Semantic Search Lab, RagAgentLab |
 | **Teacher view** | Per-student progress, completion, accuracy |
 | **Safety** | Age-appropriate prompts, banned-topic filter, response guardrails |
 | **Multi-tenant** | `tenant_id` on all data; isolation tests required |
@@ -19,7 +23,7 @@ A kid-friendly SaaS platform (primary school, Chinese-first) that teaches LLM fu
 ## Out of Scope (Phase 2+)
 
 - Full billing / Stripe
-- Advanced LangChain (SQL agents, LangGraph multi-agent) — see [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md) for next step
+- Advanced LangChain beyond single RAG Agent — SQL agents, LangGraph multi-agent (Lesson 8+)
 - Parent portal, scheduling, attendance
 - English UI toggle (content is Chinese-first; i18n hooks only)
 - Production pgvector cluster (MVP uses in-memory / SQLite vector index)
@@ -47,3 +51,9 @@ A kid-friendly SaaS platform (primary school, Chinese-first) that teaches LLM fu
 - Build in `/Users/brandyxie/Downloads/09Education/AI_LLM`.
 - Stack: Next.js frontend + FastAPI backend + LangChain.
 - OpenAI-compatible API optional; mock LLM when no API key.
+
+## Lesson 7
+
+RAG Agent module: `@tool`, `create_agent`, `RagAgentLab`, and `POST /api/v1/ai/rag-agent/chat`.  
+Roadmap: [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md).  
+Pedagogy: [docs/05-lesson3-6-7-pedagogy.ipynb](docs/05-lesson3-6-7-pedagogy.ipynb).

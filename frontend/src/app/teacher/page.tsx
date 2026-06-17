@@ -8,6 +8,10 @@ const LESSON_TITLES: Record<string, string> = {
   'lesson-llm-basics': '第一课：认识AI小助手',
   'lesson-naming-master': '第二课：起名大师 2.0',
   'lesson-intro-rag': '第三课：RAG 寻宝记',
+  'lesson-llm-providers': '第四课：多模型接入',
+  'lesson-langchain-events': '第五课：事件标签与结构化输出',
+  'lesson-semantic-search': '第六课：语义搜索',
+  'lesson-rag-agent': '第七课：RAG Agent',
 };
 
 export default function TeacherDashboardPage() {

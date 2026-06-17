@@ -14,6 +14,7 @@ A kid-friendly learning platform that teaches **LLM fundamentals**, **LangChain*
 | 🔌 LLM providers | 第四课：多模型接入 | OpenAI, DeepSeek, Anthropic via LangChain |
 | ⚡ LangChain runtime | 第五课：事件标签与结构化输出 | `invoke` / `stream` / `batch` / `astream_events`, `with_structured_output` |
 | 🔎 Semantic search | 第六课：语义搜索 | Embeddings, Chroma indexing, keyword vs semantic retrieval |
+| 🤖 RAG Agent | 第七课：RAG Agent | `@tool`, `create_agent`, when to search vs answer |
 
 ## Coder track (older students)
 
@@ -29,6 +30,7 @@ Each lesson includes **编程参考** panels with runnable Python from [`course_
 | 2.3 | `ch02_providers/2_3_anthropic.py` | Anthropic integration |
 | 3.0–3.4 | `ch03_langchain_runtime/` | invoke, stream, batch, astream_events, structured output |
 | 4.1–4.4 | `ch04_semantic_search/` | Embeddings, Chroma index, semantic search, keyword compare |
+| 5.1–5.4 | `ch05_rag_agent/` | `@tool`, search tool, `create_agent`, agent events |
 
 ```bash
 cd course_code && pip install -r requirements.txt
@@ -48,6 +50,7 @@ Further reading: [LangChain Python Learn](https://docs.langchain.com/oss/python/
 | 🏴‍☠️ **检索寻宝** (Retriever Treasure Hunt) | Lesson 3 | Find the most relevant chunk from a pile of decoys |
 | ⚡ **运行时实验室** (Events Lab) | Lesson 5 | Try invoke, stream, batch, astream_events, structured output live |
 | 🔎 **语义搜索实验室** (Semantic Search Lab) | Lesson 6 | Side-by-side keyword vs semantic retrieval with scores |
+| 🤖 **RAG Agent 实验室** (RagAgentLab) | Lesson 7 | Chat with visible tool-call trace — model decides when to search |
 
 ## Key features
 
@@ -97,14 +100,15 @@ Set `OPENAI_API_KEY` in `.env` to use a live LLM. Leave it empty for demo/mock m
 | Lesson 4 — OpenAI / DeepSeek / Anthropic | `/lessons/lesson-llm-providers` |
 | Lesson 5 — LangChain runtime (invoke, stream, events) | `/lessons/lesson-langchain-events` |
 | Lesson 6 — Semantic search (embeddings, keyword vs semantic) | `/lessons/lesson-semantic-search` |
+| Lesson 7 — RAG Agent (tools + create_agent) | `/lessons/lesson-rag-agent` |
 | Teacher dashboard | `/teacher` |
 
 **Learning paths** (on `/lessons`, display-only — `order_index` unchanged):
 
 - **Game path:** L1 → L2 → L3 (concepts first)
-- **Coder path:** L1 → L2 → L4 → L5 → L6 → L3 (mechanism before RAG recap)
+- **Coder path:** L1 → L2 → L4 → L5 → L6 → L7 → L3 (mechanism → agent → RAG recap)
 
-Lesson 3 teaches the RAG *concept* (retrieve then generate). Lesson 6 teaches the *retrieval mechanism*; both share `SemanticSearchService` and the same knowledge corpus.
+Lesson 3 teaches the RAG *concept* (retrieve then generate). Lesson 6 teaches the *retrieval mechanism*; Lesson 7 teaches *agent decision* (when to search). L3 and L6 share `SemanticSearchService` and the same knowledge corpus.
 
 ## API (backend)
 
@@ -117,6 +121,8 @@ Lesson 3 teaches the RAG *concept* (retrieve then generate). Lesson 6 teaches th
 | `GET /api/v1/code-snippets/{id}` | One snippet (e.g. `2.1`) |
 | `POST /api/v1/ai/naming-master` | Run 起名大师 chain (returns trace) |
 | `POST /api/v1/ai/rag/query` | RAG query with evidence |
+| `POST /api/v1/ai/semantic-search` | Keyword vs semantic search (Lesson 6) |
+| `POST /api/v1/ai/rag-agent/chat` | RAG Agent chat with tool-call trace (Lesson 7) |
 | `POST /api/v1/learning/attempts` | Submit exercise attempt |
 | `GET /api/v1/learning/teacher/dashboard` | Teacher progress view |
 
@@ -128,7 +134,7 @@ Interactive API docs: http://localhost:8000/docs
 
 ```
 AI_LLM/
-├── course_code/      # Runnable LangChain reference scripts (§1.1–2.3)
+├── course_code/      # Runnable LangChain reference scripts (§1.1–5.4)
 ├── backend/          # FastAPI + LangChain (DDD layers)
 ├── frontend/         # Next.js student UI + teacher dashboard
 ├── docs/             # MVP scope, architecture, operations
@@ -148,6 +154,8 @@ make test    # pytest + jest (≥80% backend coverage)
 - [MVP scope](docs/01-mvp-scope.md)
 - [Architecture](docs/02-architecture.md)
 - [Operations & deployment](docs/03-operations.md)
+- [Lesson 7 roadmap — RAG Agent](docs/04-lesson7-rag-agent-roadmap.md)
+- [Lesson 3 / 6 / 7 pedagogy](docs/05-lesson3-6-7-pedagogy.ipynb)
 
 ## License
 

@@ -272,6 +272,52 @@ def get_demo_course(tenant_id: str) -> Course:
                     ),
                 ],
             ),
+            Lesson(
+                id="lesson-rag-agent",
+                course_id=DEMO_COURSE_ID,
+                module=LessonModule.RAG_AGENT,
+                title="第七课：RAG Agent — AI 自己决定要不要查资料",
+                summary=(
+                    "把第六课语义搜索封装成 Tool，用 create_agent 让模型选择"
+                    "「直接答」或「先搜再答」。"
+                    "本课重点是『决策』而不是固定流水线。"
+                ),
+                order_index=7,
+                exercises=[
+                    Exercise(
+                        id="ex-rag-agent-lab",
+                        title="RAG Agent 实验室",
+                        description="聊天并观察 tool 调用：问候直答，知识题先查资料。",
+                        config={"code_snippet_ids": ["5.1", "5.2", "5.3", "5.4"]},
+                    ),
+                    Exercise(
+                        id="ex-tool-demo",
+                        title="5.1 定义 Tool",
+                        description="@tool 把函数变成模型可调用的工具。",
+                        config={"code_snippet_ids": ["5.1"]},
+                    ),
+                    Exercise(
+                        id="ex-search-tool-demo",
+                        title="5.2 搜索 Tool",
+                        description="把语义搜索封装成 search_knowledge_base(query)。",
+                        config={"code_snippet_ids": ["5.2"]},
+                    ),
+                    Exercise(
+                        id="ex-create-agent-demo",
+                        title="5.3 create_agent",
+                        description="模型自己决定：直接回答 or 调用工具。",
+                        config={"code_snippet_ids": ["5.3"]},
+                    ),
+                    Exercise(
+                        id="ex-agent-events-demo",
+                        title="5.4 Agent 事件流",
+                        description=(
+                            "用 astream_events 观察 on_tool_start / on_tool_end。"
+                        ),
+                        config={"code_snippet_ids": ["5.4"]},
+                    ),
+                ],
+            ),
         ],
     )
 

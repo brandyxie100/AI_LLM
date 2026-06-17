@@ -163,6 +163,31 @@ class RagQueryResponse(BaseModel):
     used_mock_embeddings: bool = False
 
 
+class ToolCallDTO(BaseModel):
+    """One tool invocation from RAG Agent."""
+
+    name: str
+    input: str
+    output: str
+
+
+class RagAgentChatRequest(BaseModel):
+    """RAG Agent chat input."""
+
+    message: str = Field(min_length=1, max_length=500)
+
+
+class RagAgentChatResponse(BaseModel):
+    """RAG Agent chat output with tool-call trace."""
+
+    answer: str
+    message: str
+    tool_calls: list[ToolCallDTO] = Field(default_factory=list)
+    trace: list[ChainTraceStepDTO] = Field(default_factory=list)
+    used_mock: bool
+    llm_provider: str | None = None
+
+
 class SubmitAttemptRequest(BaseModel):
     """Submit exercise attempt."""
 

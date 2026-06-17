@@ -19,7 +19,7 @@ import os  # noqa: E402
 from langchain_deepseek import ChatDeepSeek  # noqa: E402
 
 llm = ChatDeepSeek(
-    model=os.environ.get("DEEPSEEK_MODEL", "deepseek-reasoner"),
+    model_name=os.environ.get("DEEPSEEK_MODEL", "deepseek-reasoner"),
     temperature=0,
     api_key=_load_env.require_env("DEEPSEEK_API_KEY"),
     api_base=os.environ.get("DEEPSEEK_API_BASE", "https://api.deepseek.com/v1"),

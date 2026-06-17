@@ -9,6 +9,7 @@ import { EventsLab } from '@/components/EventsLab';
 import { NamingMasterLab } from '@/components/NamingMasterLab';
 import { ParserFixItGame } from '@/components/ParserFixItGame';
 import { PromptDetectiveGame } from '@/components/PromptDetectiveGame';
+import { RagAgentLab } from '@/components/RagAgentLab';
 import { RagPlayground } from '@/components/RagPlayground';
 import { RetrieverTreasureHunt } from '@/components/RetrieverTreasureHunt';
 import { SemanticSearchLab } from '@/components/SemanticSearchLab';
@@ -28,6 +29,10 @@ const SNIPPET_RUN_PATH: Record<string, string> = {
   '4.2': 'ch04_semantic_search/4_2_document_index.py',
   '4.3': 'ch04_semantic_search/4_3_semantic_search.py',
   '4.4': 'ch04_semantic_search/4_4_keyword_vs_semantic.py',
+  '5.1': 'ch05_rag_agent/5_1_define_tool.py',
+  '5.2': 'ch05_rag_agent/5_2_search_tool.py',
+  '5.3': 'ch05_rag_agent/5_3_rag_agent.py',
+  '5.4': 'ch05_rag_agent/5_4_agent_events.py',
 };
 
 export default function LessonDetailPage() {
@@ -70,8 +75,10 @@ export default function LessonDetailPage() {
   const isProviderLesson = lesson.id === 'lesson-llm-providers';
   const isEventsLesson = lesson.id === 'lesson-langchain-events';
   const isSemanticLesson = lesson.id === 'lesson-semantic-search';
+  const isRagAgentLesson = lesson.id === 'lesson-rag-agent';
   const isRagConceptLesson = lesson.id === 'lesson-intro-rag';
-  const isCodeOnlyLesson = isProviderLesson || isEventsLesson || isSemanticLesson;
+  const isCodeOnlyLesson =
+    isProviderLesson || isEventsLesson || isSemanticLesson || isRagAgentLesson;
 
   const lessonCrossLink =
     isRagConceptLesson ? (
@@ -200,6 +207,10 @@ export default function LessonDetailPage() {
                   'LangChain链有哪些步骤？',
                 ]}
               />
+            )}
+
+            {exercise.id === 'ex-rag-agent-lab' && (
+              <RagAgentLab lessonId={lessonId} exerciseId={exercise.id} />
             )}
 
             {exercise.game_type === 'prompt_detective' && (

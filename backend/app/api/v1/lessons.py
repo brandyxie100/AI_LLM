@@ -87,12 +87,20 @@ def _to_dto(lesson: object, *, include_code: bool) -> LessonDTO:
                 title=ex.title,
                 description=ex.description,
                 game_type=ex.game_type.value if ex.game_type else None,
-                code_snippet_ids=list(ex.config.get("code_snippet_ids", [])),
+                code_snippet_ids=_extract_code_snippet_ids(ex.config),
             )
             for ex in lesson.exercises
         ],
         code_snippets=[_snippet_to_dto(s) for s in snippets],
     )
+
+
+def _extract_code_snippet_ids(config: dict[str, object]) -> list[str]:
+    """Extract code snippet ids from exercise config safely."""
+    raw = config.get("code_snippet_ids", [])
+    if not isinstance(raw, list):
+        return []
+    return [item for item in raw if isinstance(item, str)]
 
 
 def _snippet_to_dto(snippet: CodeSnippet) -> CodeSnippetDTO:

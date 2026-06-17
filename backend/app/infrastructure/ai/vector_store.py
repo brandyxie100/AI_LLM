@@ -26,7 +26,7 @@ def _embed(text: str, dim: int = 64) -> list[float]:
     norm = math.sqrt(float(np.dot(vec, vec)))
     if norm > 0:
         vec = vec / norm
-    return vec.tolist()
+    return [float(x) for x in vec.tolist()]
 
 
 def _cosine(a: list[float], b: list[float]) -> float:

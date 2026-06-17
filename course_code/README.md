@@ -37,6 +37,17 @@ Runnable Python examples for older students learning to code with LangChain.
 | `ch04_semantic_search/4_3_semantic_search.py` | `similarity_search_with_score` |
 | `ch04_semantic_search/4_4_keyword_vs_semantic.py` | Keyword vs semantic comparison |
 
+## Chapter 5 — RAG Agent (Lesson 7)
+
+| File | Topic |
+|------|--------|
+| `ch05_rag_agent/5_1_define_tool.py` | `@tool` decorator, type hints, docstring |
+| `ch05_rag_agent/5_2_search_tool.py` | Chroma search tool over kid-safe corpus |
+| `ch05_rag_agent/5_3_rag_agent.py` | `create_agent` + search tool |
+| `ch05_rag_agent/5_4_agent_events.py` | `astream_events` to log tool invocations |
+
+See [docs/04-lesson7-rag-agent-roadmap.md](../docs/04-lesson7-rag-agent-roadmap.md) and [docs/05-lesson3-6-7-pedagogy.ipynb](../docs/05-lesson3-6-7-pedagogy.ipynb).
+
 ## Setup
 
 ```bash

@@ -94,8 +94,10 @@ class SemanticSearchService:
 
         embeddings = OpenAIEmbeddings(
             model="text-embedding-3-small",
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_api_base,
+            **{
+                "api_key": settings.openai_api_key,
+                "base_url": settings.openai_api_base,
+            },
         )
         texts = [content for _, _, content, _ in self._chunks]
         vectors = await embeddings.aembed_documents(texts)
@@ -212,8 +214,10 @@ class SemanticSearchService:
 
         embeddings = OpenAIEmbeddings(
             model="text-embedding-3-small",
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_api_base,
+            **{
+                "api_key": settings.openai_api_key,
+                "base_url": settings.openai_api_base,
+            },
         )
         return await embeddings.aembed_query(query)
 
