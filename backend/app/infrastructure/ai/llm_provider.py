@@ -50,7 +50,7 @@ def _build_chat_model(provider: str) -> BaseChatModel:
         return cast(
             BaseChatModel,
             ChatDeepSeek(
-                model=settings.deepseek_model,
+                model_name=settings.deepseek_model,
                 temperature=0,
                 api_key=settings.deepseek_api_key,
                 api_base=settings.deepseek_api_base,
