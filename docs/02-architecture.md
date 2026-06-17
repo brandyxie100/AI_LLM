@@ -21,6 +21,8 @@ backend/app/
 | `GET /api/v1/lessons/{id}` | Lesson detail + exercises |
 | `POST /api/v1/ai/naming-master` | Run 起名大师 chain with trace |
 | `POST /api/v1/ai/rag/query` | RAG query with evidence |
+| `POST /api/v1/ai/semantic-search` | Keyword vs semantic search (Lesson 6) |
+| `POST /api/v1/ai/rag-agent/chat` | RAG Agent chat + tool-call trace *(Lesson 7)* |
 | `POST /api/v1/learning/attempts` | Submit exercise attempt |
 | `GET /api/v1/learning/progress` | Student progress |
 | `GET /api/v1/teacher/dashboard` | Teacher aggregate view |
@@ -51,6 +53,27 @@ flowchart LR
   context --> llm[LLM_with_Context]
   llm --> answer[GroundedAnswer]
 ```
+
+## RAG Agent Pipeline (Lesson 7)
+
+Fixed RAG (L3) always retrieves; the agent (L7) **decides** whether to call the search tool.
+
+```mermaid
+flowchart LR
+  msg[StudentMessage] --> agent[create_agent]
+  agent --> decide{Need search?}
+  decide -->|no| direct[DirectAnswer]
+  decide -->|yes| tool[search_knowledge_base]
+  tool --> sem[SemanticSearchService]
+  sem --> evidence[EvidenceChunks]
+  evidence --> agent
+  agent --> answer[GroundedOrDirectAnswer]
+  tool --> trace[ToolCallTrace]
+  agent --> trace
+```
+
+Reuses `SemanticSearchService` and `SHARED_KNOWLEDGE_CORPUS` from Lessons 3 and 6.  
+Implementation: [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md).
 
 ## Data Model (Core)
 

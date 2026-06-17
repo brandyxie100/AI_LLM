@@ -21,13 +21,14 @@ export const LEARNING_PATHS: LearningPath[] = [
   {
     id: 'coder',
     title: '编程参考路径（13+ 岁）',
-    description: '按 LangChain Learn 官方顺序：链 → 模型 → 运行时 → 检索 → 回看 RAG。',
+    description: '按 LangChain Learn 官方顺序：链 → 模型 → 运行时 → 检索 → Agent → 回看 RAG。',
     lessonIds: [
       'lesson-llm-basics',
       'lesson-naming-master',
       'lesson-llm-providers',
       'lesson-langchain-events',
       'lesson-semantic-search',
+      'lesson-rag-agent',
       'lesson-intro-rag',
     ],
   },
@@ -40,4 +41,5 @@ export const LESSON_SHORT_LABELS: Record<string, string> = {
   'lesson-llm-providers': 'L4 多模型',
   'lesson-langchain-events': 'L5 运行时',
   'lesson-semantic-search': 'L6 语义搜索',
+  'lesson-rag-agent': 'L7 RAG Agent',
 };
