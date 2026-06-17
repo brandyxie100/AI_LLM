@@ -98,7 +98,7 @@ python ch05_rag_agent/5_1_define_tool.py
 
 Use this order (test-first per project workflow):
 
-- [ ] **Phase 1 — Course code:** `ch05_rag_agent/5_1`–`5_4` runnable scripts
+- [ ] **Phase 1 — Course code:** `ch05_rag_agent/5_1`–`5_4` runnable scripts ✅
 - [ ] **Phase 2 — Domain & service:** `RagAgentService`, tool wrapping `SemanticSearchService.search`
 - [ ] **Phase 3 — API:** `POST /api/v1/ai/rag-agent/chat` + schemas + integration tests
 - [ ] **Phase 4 — Content:** catalog, `code_registry`, snippet files on disk
