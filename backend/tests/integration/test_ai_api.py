@@ -33,15 +33,31 @@ async def test_rag_query_endpoint_returns_evidence(client) -> None:
 
 
 @pytest.mark.asyncio
-async def test_list_lessons_returns_six_modules(client) -> None:
-    """Lessons API returns MVP course modules including semantic search."""
+async def test_list_lessons_returns_seven_modules(client) -> None:
+    """Lessons API returns modules including semantic search and rag agent."""
     response = await client.get(
         "/api/v1/lessons",
         headers={"X-Tenant-Id": "demo-tenant-001"},
     )
     assert response.status_code == 200
     lessons = response.json()
-    assert len(lessons) == 6
+    assert len(lessons) == 7
+
+
+@pytest.mark.asyncio
+async def test_rag_agent_chat_endpoint_returns_tool_calls(client) -> None:
+    """RAG Agent API returns answer with tool-call trace in demo mode."""
+    response = await client.post(
+        "/api/v1/ai/rag-agent/chat",
+        json={"message": "什么是RAG？"},
+        headers={"X-Tenant-Id": "tenant-test"},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["answer"]
+    assert data["used_mock"] is True
+    assert len(data["tool_calls"]) >= 1
+    assert data["tool_calls"][0]["name"] == "search_knowledge_base"
 
 
 @pytest.mark.asyncio

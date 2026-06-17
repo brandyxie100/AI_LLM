@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, cast
 
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
@@ -35,28 +35,37 @@ def _build_chat_model(provider: str) -> BaseChatModel:
     if provider == "openai":
         from langchain_openai import ChatOpenAI
 
-        return ChatOpenAI(
-            model=settings.openai_model,
-            temperature=0,
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_api_base,
+        return cast(
+            BaseChatModel,
+            ChatOpenAI(
+                model=settings.openai_model,
+                temperature=0,
+                api_key=settings.openai_api_key,
+                base_url=settings.openai_api_base,
+            ),
         )
     if provider == "deepseek":
         from langchain_deepseek import ChatDeepSeek
 
-        return ChatDeepSeek(
-            model=settings.deepseek_model,
-            temperature=0,
-            api_key=settings.deepseek_api_key,
-            api_base=settings.deepseek_api_base,
+        return cast(
+            BaseChatModel,
+            ChatDeepSeek(
+                model=settings.deepseek_model,
+                temperature=0,
+                api_key=settings.deepseek_api_key,
+                api_base=settings.deepseek_api_base,
+            ),
         )
     if provider == "anthropic":
         from langchain_anthropic import ChatAnthropic
 
-        return ChatAnthropic(
-            model=settings.anthropic_model,
-            api_key=settings.anthropic_api_key,
-            base_url=settings.anthropic_api_base_normalized,
+        return cast(
+            BaseChatModel,
+            ChatAnthropic(
+                model=settings.anthropic_model,
+                api_key=settings.anthropic_api_key,
+                base_url=settings.anthropic_api_base_normalized,
+            ),
         )
     raise ValueError(f"Unknown provider: {provider}")
 

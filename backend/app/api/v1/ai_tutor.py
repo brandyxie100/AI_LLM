@@ -6,6 +6,7 @@ from app.api.deps import (
     get_llm_events_service,
     get_naming_service,
     get_parser_fixit_service,
+    get_rag_agent_service,
     get_rag_service,
     get_semantic_search_service,
     get_tenant_id,
@@ -19,15 +20,20 @@ from app.api.schemas import (
     NamingMasterResponse,
     ParserFixItRequest,
     ParserFixItResponse,
+    RagAgentChatRequest,
+    RagAgentChatResponse,
     RagQueryRequest,
     RagQueryResponse,
     RetrievalEvidenceDTO,
     SemanticSearchRequest,
     SemanticSearchResponse,
+    ToolCallDTO,
 )
+from app.domain.ai_tutor.value_objects import RetrievalEvidence
 from app.infrastructure.ai.llm_events import LlmEventsService
 from app.infrastructure.ai.naming_master import NamingMasterService
 from app.infrastructure.ai.parser_fixit import ParserFixItService
+from app.infrastructure.ai.rag_agent_service import RagAgentService
 from app.infrastructure.ai.rag_service import RagService
 from app.infrastructure.ai.semantic_search import SemanticSearchService
 
@@ -136,7 +142,7 @@ async def run_semantic_search(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    def _to_dto(items: list) -> list[RetrievalEvidenceDTO]:
+    def _to_dto(items: list[RetrievalEvidence]) -> list[RetrievalEvidenceDTO]:
         return [
             RetrievalEvidenceDTO(
                 chunk_id=e.chunk_id,
@@ -184,4 +190,29 @@ async def rag_query(
         used_mock=result.used_mock,
         llm_provider=result.llm_provider,
         used_mock_embeddings=result.used_mock_embeddings,
+    )
+
+
+@router.post("/rag-agent/chat", response_model=RagAgentChatResponse)
+async def rag_agent_chat(
+    body: RagAgentChatRequest,
+    tenant_id: str = Depends(get_tenant_id),
+    service: RagAgentService = Depends(get_rag_agent_service),
+) -> RagAgentChatResponse:
+    """Chat with RAG Agent (tool calling + trace)."""
+    try:
+        result = await service.chat(tenant_id, body.message)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return RagAgentChatResponse(
+        answer=result.answer,
+        message=result.message,
+        tool_calls=[
+            ToolCallDTO(name=tc.name, input=tc.input, output=tc.output)
+            for tc in result.tool_calls
+        ],
+        trace=[ChainTraceStepDTO(**step.__dict__) for step in result.trace],
+        used_mock=result.used_mock,
+        llm_provider=result.llm_provider,
     )

@@ -100,6 +100,21 @@ export interface RagQueryResult {
   used_mock_embeddings?: boolean;
 }
 
+export interface ToolCallRecord {
+  name: string;
+  input: string;
+  output: string;
+}
+
+export interface RagAgentChatResult {
+  answer: string;
+  message: string;
+  tool_calls: ToolCallRecord[];
+  trace: ChainTraceStep[];
+  used_mock: boolean;
+  llm_provider?: string | null;
+}
+
 export type SemanticSearchMode = 'semantic' | 'keyword' | 'both';
 
 export interface SemanticSearchResult {
@@ -194,6 +209,13 @@ export function runRagQuery(question: string): Promise<RagQueryResult> {
   return request<RagQueryResult>('/api/v1/ai/rag/query', {
     method: 'POST',
     body: JSON.stringify({ question }),
+  });
+}
+
+export function runRagAgentChat(message: string): Promise<RagAgentChatResult> {
+  return request<RagAgentChatResult>('/api/v1/ai/rag-agent/chat', {
+    method: 'POST',
+    body: JSON.stringify({ message }),
   });
 }
 

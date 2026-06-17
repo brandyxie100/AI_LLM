@@ -19,6 +19,8 @@ STRUCTURED_OUTPUT_DOC = (
 ASTREAM_EVENTS_DOC = "https://python.langchain.com/docs/how_to/streaming/#using-stream-events"
 EMBEDDINGS_DOC = "https://docs.langchain.com/oss/python/integrations/text_embedding/openai"
 SEMANTIC_SEARCH_DOC = "https://docs.langchain.com/oss/python/langchain/rag"
+TOOLS_DOC = "https://docs.langchain.com/oss/python/langchain/tools"
+AGENTS_DOC = "https://docs.langchain.com/oss/python/migrate/langchain-v1"
 
 
 @dataclass(frozen=True)
@@ -248,6 +250,44 @@ SNIPPETS: tuple[CodeSnippet, ...] = (
             "关键词可能找不到，语义搜索能定位「温度参数」段落。"
         ),
         doc_links=(("LangChain Learn", LANGCHAIN_LEARN_URL),),
+    ),
+    CodeSnippet(
+        id="5.1",
+        title="Tool — @tool 装饰器",
+        chapter="ch05_rag_agent",
+        lesson_id="lesson-rag-agent",
+        source_file="ch05_rag_agent/5_1_define_tool.py",
+        explanation="用 @tool 把函数包装成模型可调用的工具，并查看工具元数据。",
+        doc_links=(("Tools", TOOLS_DOC),),
+    ),
+    CodeSnippet(
+        id="5.2",
+        title="Tool — 搜索知识库",
+        chapter="ch05_rag_agent",
+        lesson_id="lesson-rag-agent",
+        source_file="ch05_rag_agent/5_2_search_tool.py",
+        explanation="把第六课语义搜索封装成 search_knowledge_base(query) 工具。",
+        doc_links=(("Tools", TOOLS_DOC), ("RAG", SEMANTIC_SEARCH_DOC)),
+    ),
+    CodeSnippet(
+        id="5.3",
+        title="RAG Agent — create_agent",
+        chapter="ch05_rag_agent",
+        lesson_id="lesson-rag-agent",
+        source_file="ch05_rag_agent/5_3_rag_agent.py",
+        explanation="用 create_agent 让模型自己决定直接回答还是调用搜索工具。",
+        doc_links=(("LangChain agents", AGENTS_DOC),),
+    ),
+    CodeSnippet(
+        id="5.4",
+        title="Agent events — astream_events",
+        chapter="ch05_rag_agent",
+        lesson_id="lesson-rag-agent",
+        source_file="ch05_rag_agent/5_4_agent_events.py",
+        explanation=(
+            "用 astream_events(version='v2') 观察 on_tool_start / on_tool_end。"
+        ),
+        doc_links=(("Stream events", ASTREAM_EVENTS_DOC),),
     ),
 )
 

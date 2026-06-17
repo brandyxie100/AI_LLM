@@ -33,6 +33,7 @@ class LessonModule(StrEnum):
     LLM_PROVIDERS = "llm_providers"
     LANGCHAIN_RUNTIME = "langchain_runtime"
     SEMANTIC_SEARCH = "semantic_search"
+    RAG_AGENT = "rag_agent"
 
 
 class GameType(StrEnum):

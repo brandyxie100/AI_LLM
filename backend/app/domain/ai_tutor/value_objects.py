@@ -49,3 +49,24 @@ class RagQueryResult:
     used_mock: bool = False
     llm_provider: str | None = None
     used_mock_embeddings: bool = False
+
+
+@dataclass
+class ToolCallRecord:
+    """One tool invocation observed during agent run."""
+
+    name: str
+    input: str
+    output: str
+
+
+@dataclass
+class RagAgentChatResult:
+    """RAG Agent chat response with optional tool-call trace."""
+
+    answer: str
+    message: str
+    tool_calls: list[ToolCallRecord] = field(default_factory=list)
+    trace: list[ChainTraceStep] = field(default_factory=list)
+    used_mock: bool = False
+    llm_provider: str | None = None

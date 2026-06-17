@@ -10,6 +10,8 @@ const STEP_COLORS: Record<string, string> = {
   parser: 'bg-kid-pink',
   retrieve: 'bg-kid-yellow',
   generate: 'bg-kid-green',
+  agent: 'bg-indigo-600',
+  tool: 'bg-slate-700',
   detect: 'bg-orange-400',
   normalize: 'bg-sky-500',
   extract: 'bg-violet-500',
