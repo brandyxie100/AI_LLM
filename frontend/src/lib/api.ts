@@ -7,6 +7,7 @@ export interface ChainTraceStep {
   output_data: string;
   duration_ms: number;
   token_usage?: number | null;
+  explanation?: string;
 }
 
 export interface LessonExercise {
@@ -46,6 +47,40 @@ export interface NamingMasterResult {
   raw_llm_output: string;
   trace: ChainTraceStep[];
   used_mock: boolean;
+  llm_provider?: string | null;
+}
+
+export interface ParserFixItResult {
+  names: string[];
+  raw_output: string;
+  normalized_text: string;
+  strategy: string;
+  trace: ChainTraceStep[];
+}
+
+export type LlmEventMode =
+  | 'invoke'
+  | 'stream'
+  | 'batch'
+  | 'astream_events'
+  | 'structured';
+
+export interface LlmEventRecord {
+  event: string;
+  name: string;
+  data: Record<string, unknown>;
+}
+
+export interface LlmEventsRunResult {
+  mode: LlmEventMode;
+  used_mock: boolean;
+  llm_provider?: string | null;
+  answer?: string | null;
+  chunks?: string[] | null;
+  answers?: string[] | null;
+  events?: LlmEventRecord[] | null;
+  structured_output?: Record<string, unknown> | null;
+  trace: ChainTraceStep[];
 }
 
 export interface RetrievalEvidence {
@@ -61,6 +96,18 @@ export interface RagQueryResult {
   evidence: RetrievalEvidence[];
   trace: ChainTraceStep[];
   used_mock: boolean;
+  llm_provider?: string | null;
+  used_mock_embeddings?: boolean;
+}
+
+export type SemanticSearchMode = 'semantic' | 'keyword' | 'both';
+
+export interface SemanticSearchResult {
+  query: string;
+  semantic_results: RetrievalEvidence[];
+  keyword_results: RetrievalEvidence[];
+  used_mock_embeddings: boolean;
+  trace: ChainTraceStep[];
 }
 
 export interface ProgressRecord {
@@ -110,6 +157,34 @@ export function runNamingMaster(body: {
   girl_example: string;
 }): Promise<NamingMasterResult> {
   return request<NamingMasterResult>('/api/v1/ai/naming-master', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function runParserFixIt(rawOutput: string): Promise<ParserFixItResult> {
+  return request<ParserFixItResult>('/api/v1/ai/parser/fix', {
+    method: 'POST',
+    body: JSON.stringify({ raw_output: rawOutput }),
+  });
+}
+
+export function runLlmEvents(body: {
+  mode: LlmEventMode;
+  question: string;
+  questions?: string[];
+}): Promise<LlmEventsRunResult> {
+  return request<LlmEventsRunResult>('/api/v1/ai/events/run', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function runSemanticSearch(body: {
+  query: string;
+  mode?: SemanticSearchMode;
+}): Promise<SemanticSearchResult> {
+  return request<SemanticSearchResult>('/api/v1/ai/semantic-search', {
     method: 'POST',
     body: JSON.stringify(body),
   });

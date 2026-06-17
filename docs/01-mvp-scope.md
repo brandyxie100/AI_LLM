@@ -19,7 +19,7 @@ A kid-friendly SaaS platform (primary school, Chinese-first) that teaches LLM fu
 ## Out of Scope (Phase 2+)
 
 - Full billing / Stripe
-- Advanced LangChain (agents, routing chains, Graph RAG)
+- Advanced LangChain (SQL agents, LangGraph multi-agent) — see [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md) for next step
 - Parent portal, scheduling, attendance
 - English UI toggle (content is Chinese-first; i18n hooks only)
 - Production pgvector cluster (MVP uses in-memory / SQLite vector index)

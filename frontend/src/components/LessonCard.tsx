@@ -11,6 +11,8 @@ const MODULE_EMOJI: Record<string, string> = {
   langchain_core: '🔗',
   intro_rag: '🔍',
   llm_providers: '🔌',
+  langchain_runtime: '⚡',
+  semantic_search: '🔎',
 };
 
 export function LessonCard({ lesson }: LessonCardProps) {

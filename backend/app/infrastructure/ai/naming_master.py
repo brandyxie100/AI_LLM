@@ -3,10 +3,10 @@
 import time
 
 from langchain_core.prompts import PromptTemplate
-from langchain_openai import ChatOpenAI
 
 from app.config import settings
 from app.domain.ai_tutor.value_objects import ChainTraceStep, NamingMasterResult
+from app.infrastructure.ai.llm_provider import invoke_chat_with_fallback
 from app.infrastructure.ai.parsers import CommaSeparatedListOutputParser
 from app.infrastructure.ai.safety import (
     KID_SYSTEM_PROMPT,
@@ -66,29 +66,31 @@ class NamingMasterService:
         used_mock = settings.use_mock_llm
         llm_start = time.perf_counter()
         token_usage: int | None = None
+        llm_provider: str | None = None
         if used_mock:
             raw_output = ", ".join(
                 MOCK_NAMES_BY_COUNTRY.get(country, ["小明", "小红", "小华"])
             )
         else:
-            llm = ChatOpenAI(
-                model=settings.openai_model,
-                temperature=0,
-                api_key=settings.openai_api_key,
-                base_url=settings.openai_api_base,
+            chat_result = await invoke_chat_with_fallback(
+                [
+                    ("system", KID_SYSTEM_PROMPT),
+                    ("human", formatted),
+                ]
             )
-            messages = [
-                ("system", KID_SYSTEM_PROMPT),
-                ("human", formatted),
-            ]
-            response = await llm.ainvoke(messages)
-            raw_output = str(response.content)
-            token_usage = extract_token_usage(response)
+            raw_output = chat_result.content
+            llm_provider = chat_result.provider_label
+            token_usage = extract_token_usage(chat_result.response)
 
         trace.append(
             ChainTraceStep(
                 step="llm",
-                label="大语言模型 LLM" + (" (演示模式)" if used_mock else ""),
+                label="大语言模型 LLM"
+                + (
+                    " (演示模式)"
+                    if used_mock
+                    else f" ({llm_provider})"
+                ),
                 input_data=formatted,
                 output_data=raw_output,
                 duration_ms=int((time.perf_counter() - llm_start) * 1000),
@@ -114,4 +116,5 @@ class NamingMasterService:
             raw_llm_output=raw_output,
             trace=trace,
             used_mock=used_mock,
+            llm_provider=llm_provider,
         )

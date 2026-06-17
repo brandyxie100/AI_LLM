@@ -10,6 +10,16 @@ from app.main import app
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
 
+@pytest.fixture(autouse=True)
+def force_mock_llm(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ensure tests never call real LLM APIs when repo-root .env has keys."""
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "openai_api_key", "")
+    monkeypatch.setattr(settings, "deepseek_api_key", "")
+    monkeypatch.setattr(settings, "anthropic_api_key", "")
+
+
 @pytest.fixture
 async def db_engine():
     """Create in-memory test database engine."""

@@ -50,3 +50,4 @@ async def test_rag_query_when_valid_question_returns_answer_with_evidence() -> N
     assert result.answer
     assert len(result.evidence) >= 1
     assert result.used_mock is True
+    assert result.used_mock_embeddings is True
