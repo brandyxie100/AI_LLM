@@ -87,7 +87,10 @@ async def invoke_chat_with_fallback(
         try:
             llm = _build_chat_model(provider)
             response = await llm.ainvoke(_to_langchain_messages(messages))
-            content = response.content if isinstance(response, AIMessage) else str(response)
+            if isinstance(response, AIMessage):
+                content = response.content
+            else:
+                content = str(response)
             return ChatInvokeResult(
                 content=str(content),
                 provider=provider,

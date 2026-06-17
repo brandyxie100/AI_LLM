@@ -154,7 +154,9 @@ def get_demo_course(tenant_id: str) -> Course:
                     Exercise(
                         id="ex-openai-connect",
                         title="2.1 OpenAI 接入",
-                        description="用 ChatOpenAI 连接 OpenAI 模型，一行 invoke 即可对话。",
+                        description=(
+                            "用 ChatOpenAI 连接 OpenAI 模型，一行 invoke 即可对话。"
+                        ),
                         config={"code_snippet_ids": ["2.1"]},
                     ),
                     Exercise(

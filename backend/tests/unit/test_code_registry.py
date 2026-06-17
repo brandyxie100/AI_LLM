@@ -1,7 +1,5 @@
 """Tests for course code snippet registry and API."""
 
-import pytest
-
 from app.infrastructure.content.code_registry import (
     get_snippet,
     list_all_snippets,

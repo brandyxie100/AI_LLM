@@ -101,7 +101,11 @@ class SemanticSearchService:
         vectors = await embeddings.aembed_documents(texts)
         self._chunks = [
             (chunk_id, title, content, vector)
-            for (chunk_id, title, content, _), vector in zip(self._chunks, vectors, strict=True)
+            for (chunk_id, title, content, _), vector in zip(
+                self._chunks,
+                vectors,
+                strict=True,
+            )
         ]
         self._live_embeddings_ready = True
 
@@ -234,9 +238,10 @@ class SemanticSearchService:
             "LangChain" in content or "链" in content
         ):
             boost += 0.5
-        if "向量" in query or "embedding" in query.lower():
-            if "向量" in content or "Embedding" in content:
-                boost += 0.5
+        if ("向量" in query or "embedding" in query.lower()) and (
+            "向量" in content or "Embedding" in content
+        ):
+            boost += 0.5
         return boost
 
     def _semantic_search(
