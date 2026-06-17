@@ -46,3 +46,19 @@ print(f"简介: {result.summary}")
 print("特点:")
 for feature in result.key_features:
     print(f"  - {feature}")
+
+
+
+
+
+"""
+Example output:
+=== structured output 结果 ===
+类型: LangChainIntro
+标题: LangChain简介
+简介: LangChain是一个帮助计算机理解和生成语言的工具。
+特点:
+  - 可以帮助计算机更好地理解人类语言。
+  - 可以生成有趣的故事和对话。
+  - 可以与其他工具一起使用，增强功能。
+"""

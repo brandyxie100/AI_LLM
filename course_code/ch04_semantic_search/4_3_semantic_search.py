@@ -39,3 +39,13 @@ query = "怎么让AI回答更有创意？"
 print(f"=== 语义搜索: {query} ===")
 for doc, score in store.similarity_search_with_score(query, k=2):
     print(f"score={score:.4f} | {doc.page_content}")
+
+
+
+
+"""
+Example output:
+=== 语义搜索: 怎么让AI回答更有创意？ ===
+score=0.9999 | 温度参数像创意开关：低=稳定，高=更有创意。
+score=0.9999 | RAG先检索资料再回答，像开卷考试。
+"""

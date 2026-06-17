@@ -51,3 +51,19 @@ else:
 print("\n--- 语义搜索（按意思）---")
 for doc, score in store.similarity_search_with_score(query, k=1):
     print(f"  score={score:.4f} | {doc.page_content}")
+
+
+
+
+"""
+Example output:
+=== 查询: 创意开关 ===
+
+--- 关键词搜索（字面包含）---
+  ✓ 温度参数像创意开关：低=稳定，高=更有创意。
+  ✓ RAG先检索资料再回答，像开卷考试。
+  ✓ LangChain链把提示词、模型、解析器串成流水线。
+
+--- 语义搜索（按意思）---
+  score=0.9999 | 温度参数像创意开关：低=稳定，高=更有创意。
+"""
