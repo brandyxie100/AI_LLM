@@ -1,4 +1,4 @@
-# System Architecture — Kid AI Education SaaS
+# System Architecture — Teen AI Lab SaaS
 
 ## Layered Design (DDD)
 
@@ -13,21 +13,38 @@ backend/app/
 
 **Dependency rule:** Domain has no outward dependencies.
 
-## API Surface (MVP)
+## Product framing
+
+English-first SaaS for middle school teens (~11–14).  
+**Course A (L1–L7)** is implemented. **Course B (L8–L13)** is documented only — see [06-teen-curriculum-roadmap.md](./06-teen-curriculum-roadmap.md).
+
+## API Surface (Course A — MVP)
 
 | Prefix | Purpose |
 |--------|---------|
 | `GET /api/v1/lessons` | List lessons by course |
 | `GET /api/v1/lessons/{id}` | Lesson detail + exercises |
-| `POST /api/v1/ai/naming-master` | Run 起名大师 chain with trace |
+| `POST /api/v1/ai/naming-master` | Run Naming Master chain with trace |
 | `POST /api/v1/ai/rag/query` | RAG query with evidence |
 | `POST /api/v1/ai/semantic-search` | Keyword vs semantic search (Lesson 6) |
-| `POST /api/v1/ai/rag-agent/chat` | RAG Agent chat + tool-call trace *(Lesson 7)* |
+| `POST /api/v1/ai/rag-agent/chat` | RAG Agent chat + tool-call trace (Lesson 7) |
 | `POST /api/v1/learning/attempts` | Submit exercise attempt |
 | `GET /api/v1/learning/progress` | Student progress |
 | `GET /api/v1/teacher/dashboard` | Teacher aggregate view |
 
-## LangChain Flow — 起名大师 2.0
+## Planned API surfaces (Course B — not implemented)
+
+Sketch only; do not treat as stable contracts.
+
+| Prefix (proposed) | Lesson | Purpose |
+|-------------------|--------|---------|
+| `POST /api/v1/ai/deep-agent/run` | L8 | Deep Agent multi-step run + plan/subagent trace |
+| `POST /api/v1/ai/sql-agent/query` | L9 | NL → SQL preview; HITL approve for writes |
+| `POST /api/v1/ai/multi-agent/run` | L10 | Multi-agent handoff trace |
+| `POST /api/v1/ai/graph/run` | L12 | LangGraph invoke with checkpoint / interrupt |
+| Observability | L13 | Optional LangSmith project env; no dedicated app API required |
+
+## LangChain Flow — Naming Master (Lesson 2)
 
 ```mermaid
 flowchart LR
@@ -40,7 +57,7 @@ flowchart LR
   parser --> trace
 ```
 
-## RAG Pipeline (MVP)
+## RAG Pipeline (Lesson 3)
 
 ```mermaid
 flowchart LR
@@ -73,7 +90,23 @@ flowchart LR
 ```
 
 Reuses `SemanticSearchService` and `SHARED_KNOWLEDGE_CORPUS` from Lessons 3 and 6.  
-Implementation: [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent-roadmap.md).
+Implementation: [04-lesson7-rag-agent-roadmap.md](./04-lesson7-rag-agent-roadmap.md).
+
+## Course B foreshadow — LangGraph custom agent (L12)
+
+```mermaid
+flowchart LR
+  msg2[StudentMessage] --> graph[StateGraph]
+  graph --> nodeRetrieve{Retrieve?}
+  nodeRetrieve -->|yes| retriever[RetrieverNode]
+  nodeRetrieve -->|no| respond[RespondNode]
+  retriever --> respond
+  respond --> interrupt{HITL?}
+  interrupt -->|approve| endNode[End]
+  interrupt -->|edit| graph
+```
+
+LangSmith (L13) observes these runs externally via tracing env vars — see [07-langsmith-in-projects.md](./07-langsmith-in-projects.md).
 
 ## Data Model (Core)
 
@@ -84,9 +117,10 @@ Implementation: [docs/04-lesson7-rag-agent-roadmap.md](docs/04-lesson7-rag-agent
 
 ## Safety
 
-- System prompt enforces kid-appropriate tone (Chinese).
+- System prompt enforces teen-appropriate tone (English-first product goal).
 - Pre-flight check on user input for banned topics.
 - Post-flight check on LLM output before returning to client.
+- Course B: sandboxed SQL DB + HITL for writes ([06-teen-curriculum-roadmap.md](./06-teen-curriculum-roadmap.md)).
 
 ## Local Development
 
